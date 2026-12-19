@@ -6,7 +6,9 @@ A static, mobile-responsive learning handbook maintained alongside the AI DevOps
 
 Open `index.html` in a browser. It is self-contained; no AWS account, Bedrock calls, Python server, build step, CDN, or third-party JavaScript is needed. On a phone, opening a downloaded HTML file depends on the file manager/browser; GitHub Pages is the easiest way to get a permanent browser URL.
 
-To publish after merging into the repository's default branch, configure GitHub Pages in repository Settings > Pages. If publishing from the main branch's root, the handbook will be served under `/kb-ai-devops-study-buddy/interview-handbook/` on the repository owner's GitHub Pages site. If the repository already uses a different Pages configuration, preserve it and deploy this folder using that configuration instead. Do not assume that the Pages URL is live until configuration and deployment succeed.
+To publish after merging, open [repository Settings > Pages](https://github.com/kbrepository/kb-ai-devops-study-buddy/settings/pages). Under Build and deployment select **Deploy from a branch**, branch `main`, folder `/docs`, and save. The handbook lives at `docs/interview-handbook/index.html` and will be published at [the handbook URL](https://kbrepository.github.io/kb-ai-devops-study-buddy/interview-handbook/) once the Pages deployment succeeds.
+
+Keep `/docs` as the publishing source rather than `/(root)`: root-based publishing attempts to process Markdown files in the RAG knowledge base with Jekyll, and a failed build was caused by invalid YAML front matter in `knowledge_base/kubernetes/monitoring.md`. The handbook is static HTML and does not require changes to application code or the knowledge base. Check the **pages build and deployment** workflow in Actions after saving the setting.
 
 For local serving (optional), run from the repository root:
 
@@ -14,7 +16,7 @@ For local serving (optional), run from the repository root:
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/interview-handbook/.
+Open http://localhost:8000/docs/interview-handbook/.
 
 ## What's included
 
