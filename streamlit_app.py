@@ -276,7 +276,7 @@ elif menu == "AI Notes Assistant (FAISS RAG)":
         else:
             with st.spinner("Searching notes using FAISS semantic retrieval..."):
                 try:
-                    answer, results, context = answer_from_notes_semantic(question)
+                    answer, results, context = answer_from_notes_faiss(question)
 
                     st.subheader("Answer")
                     st.markdown(answer)
