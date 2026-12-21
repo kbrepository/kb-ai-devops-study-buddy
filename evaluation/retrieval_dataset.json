@@ -1,0 +1,39 @@
+
+[
+    {
+        "id": "aws_001",
+        "question": "How should EC2 securely access S3?",
+        "expected_source": "aws/iam.md",
+        "expected_chunk_id": 1
+    },
+    {
+        "id": "aws_002",
+        "question": "How can an EC2 application access S3 without storing access keys?",
+        "expected_source": "aws/iam.md",
+        "expected_chunk_id": 1
+    },
+    {
+        "id": "k8s_001",
+        "question": "What is the difference between liveness and readiness probes?",
+        "expected_source": "kubernetes/monitoring.md",
+        "expected_chunk_id": 4
+    },
+    {
+        "id": "tf_001",
+        "question": "What is Terraform state?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 2
+    },
+    {
+        "id": "tf_002",
+        "question": "How does Terraform prevent concurrent state modifications?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 3
+    },
+    {
+        "id": "tf_003",
+        "question": "What happens when infrastructure is modified manually outside Terraform?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 5
+    }
+]
