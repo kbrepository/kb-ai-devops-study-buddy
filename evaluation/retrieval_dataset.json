@@ -1,0 +1,75 @@
+
+[
+    {
+        "id": "aws_001",
+        "question": "How should EC2 securely access S3?",
+        "expected_source": "aws/iam.md",
+        "expected_chunk_id": 1
+    },
+    {
+        "id": "aws_002",
+        "question": "How can an EC2 application access S3 without storing access keys?",
+        "expected_source": "aws/iam.md",
+        "expected_chunk_id": 1
+    },
+    {
+        "id": "k8s_001",
+        "question": "What is the difference between liveness and readiness probes?",
+        "expected_source": "kubernetes/monitoring.md",
+        "expected_chunk_id": 4
+    },
+    {
+        "id": "tf_001",
+        "question": "What is Terraform state?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 2
+    },
+    {
+        "id": "tf_002",
+        "question": "How does Terraform prevent concurrent state modifications?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 3
+    },
+    {
+        "id": "tf_003",
+        "question": "What happens when infrastructure is modified manually outside Terraform?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 5
+    },
+    {
+        "id": "aws_003",
+        "question": "My EC2 instances in a private subnet need to download packages without accepting inbound internet connections. What should I use?",
+        "expected_source": "aws/networking.md",
+        "expected_chunk_id": 2
+    },
+    {
+        "id": "aws_004",
+        "question": "Multiple EC2 instances across availability zones need to share the same filesystem. Which storage service should I choose?",
+        "expected_source": "aws/storage.md",
+        "expected_chunk_id": 4
+    },
+    {
+        "id": "k8s_002",
+        "question": "Why is my container getting OOMKilled when its memory consumption increases?",
+        "expected_source": "kubernetes/scheduling.md",
+        "expected_chunk_id": 2
+    },
+    {
+        "id": "k8s_003",
+        "question": "How can I dedicate specific Kubernetes nodes exclusively to GPU workloads?",
+        "expected_source": "kubernetes/scheduling.md",
+        "expected_chunk_id": 4
+    },
+    {
+        "id": "tf_004",
+        "question": "How does Terraform determine resource creation order without manually specifying dependencies?",
+        "expected_source": "terraform/dependencies.md",
+        "expected_chunk_id": 2
+    },
+    {
+        "id": "tf_005",
+        "question": "How can I configure Terraform to create a replacement resource before destroying the existing one?",
+        "expected_source": "terraform/dependencies.md",
+        "expected_chunk_id": 5
+    }
+]
