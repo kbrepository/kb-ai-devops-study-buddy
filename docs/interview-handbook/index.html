@@ -13,16 +13,32 @@
 @media(max-width:960px){.frame{grid-template-columns:214px minmax(0,1fr);gap:16px;padding:20px 16px}.hero{grid-template-columns:1fr}.hero-graphic{display:none}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){html{scroll-padding-top:130px}.topbar{padding:10px 12px;gap:8px}.header-actions a{display:none}.brand{font-size:12px}.brand small{font-size:10px}.theme{font-size:12px;padding:7px 10px}.frame{display:block;padding:14px 12px 35px}.sidebar{display:none}.mobile-nav{display:flex;position:sticky;top:65px;z-index:9;gap:8px;padding:7px 12px;background:var(--surface);border-bottom:1px solid var(--line);align-items:center}.mobile-nav select{flex:1;width:auto;min-width:0;min-height:39px;padding:6px 8px;font-size:14px}.mobile-nav span{white-space:nowrap;font-size:12px;color:var(--muted);font-weight:650}.hero{border-radius:17px;gap:12px;padding:25px 20px}.hero h1{font-size:31px}.hero p{font-size:15px}.grid2,.grid3{grid-template-columns:1fr}.hero-graphic{display:none}.flow{flex-direction:column;align-items:stretch}.flow .node{width:100%;padding:10px}.flow>.arrow{transform:rotate(90deg);line-height:1}.chapter-strip{gap:8px;padding:14px}.section-no{font-size:12px}.diagram-row{grid-template-columns:64px 1fr;gap:5px}.dot{width:19px;height:19px}.edge{width:12px}.cluster{padding:4px;gap:3px}.road-item{align-items:flex-start}.tablebox table{min-width:440px}.tablebox .wide-table{min-width:510px}.bar-row{grid-template-columns:76px 1fr 69px}.lab{padding:12px}.header-actions{gap:3px}.checkitem{font-size:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress-fill{transition:none}}
 @media print{header,.sidebar,.mobile-nav,.searchbox,.theme,.copy,.toplink,button{display:none!important}.frame{display:block;padding:0}.hero{color:#111;background:#fff;border:1px solid #aaa}.hero p,.eyebrow{color:#333}.hero-graphic{display:none}section{box-shadow:none;break-inside:avoid}.tablebox{overflow:visible}body{background:#fff;color:#111}}
+#fusion-depth{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent)}
+#fusion-question{font-weight:600}
+#fusion-status{overflow-wrap:anywhere;margin:14px 0}
+#fusion-status.miss{background:var(--warningBg);border-color:var(--warning);color:var(--warning)}
+#fusion-results{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+#fusion-results li{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;font-size:15px}
+#fusion-results li.target{background:var(--accent2);border-color:var(--accent)}
+#fusion-results .place{font-size:19px;font-weight:750;text-align:center;color:var(--accent)}
+#fusion-results small{display:block;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#fusion-results li.excluded{border-style:dashed}
+#fusion-lab .control{min-width:0;flex-basis:220px}
+@media(max-width:720px){.tablebox .retrieval-table{min-width:0;font-size:13px}.retrieval-table th,.retrieval-table td{padding:10px 5px}#fusion-results li{padding:10px 7px;gap:5px;font-size:14px}#fusion-lab select{font-size:14px}}
+.flow .node,.mini strong{overflow-wrap:anywhere}
+#fusion .formula{margin:16px 0}
+@media(min-width:721px) and (max-width:1024px){.flow{flex-direction:column;align-items:stretch}.flow .node{width:100%}.flow>.arrow{transform:rotate(90deg);line-height:1}}
+@media(max-width:360px){#fusion-results li{font-size:13px;grid-template-columns:20px minmax(0,1fr)}#fusion-results small{font-size:12px}}
 </style>
 </head>
 <body>
 <header><div class="topbar"><div class="brand"><div class="mark" aria-hidden="true">KB</div><div>AI &amp; Cloud Engineering<small>Interview preparation handbook</small></div></div><div class="header-actions"><a href="https://github.com/kbrepository/kb-ai-devops-study-buddy" target="_blank" rel="noopener">Project repository ↗</a><button class="theme" id="theme" type="button" aria-label="Switch color theme">Dark mode</button></div></div></header>
-<div class="mobile-nav"><label class="visually-hidden" for="jump">Jump to section</label><select id="jump"><option value="top">Contents</option><option value="overview">1. Vector search</option><option value="similarity">2. Similarity</option><option value="algorithms">3. Flat, HNSW &amp; IVF</option><option value="benchmark">4. Benchmarks</option><option value="implementation">5. Implementation</option><option value="production">6. Production decisions</option><option value="flashcards">7. Interview flashcards</option><option value="quiz">8. Quiz</option><option value="revision">9. Revision checklist</option><option value="roadmap">Upcoming chapters</option></select><span id="mobile-progress">0% revised</span></div>
+<div class="mobile-nav"><label class="visually-hidden" for="jump">Jump to section</label><select id="jump"><option value="top">Contents</option><option value="overview">1. Vector search</option><option value="similarity">2. Similarity</option><option value="algorithms">3. Flat, HNSW &amp; IVF</option><option value="benchmark">4. Benchmarks</option><option value="implementation">5. Implementation</option><option value="production">6. Production decisions</option><option value="retrieval">7. Retrieval evaluation</option><option value="fusion">8. Hybrid ranking lab</option><option value="flashcards">9. Interview flashcards</option><option value="quiz">10. Quiz</option><option value="revision">11. Revision checklist</option><option value="roadmap">Upcoming chapters</option></select><span id="mobile-progress">0% revised</span></div>
 <div class="frame" id="top">
-<aside class="sidebar" aria-label="Handbook navigation"><nav class="nav"><div class="nav-head">Handbook</div><a href="#top">Home</a><a href="#overview" class="current">Chapter 1 · Vector Search</a><a class="sub" href="#similarity">Similarity &amp; embeddings</a><a class="sub" href="#algorithms">Exact vs approximate search</a><a class="sub" href="#benchmark">Benchmark explorer</a><a class="sub" href="#implementation">Implementation</a><a class="sub" href="#production">Production decisions</a><div class="nav-head">Practice</div><a href="#flashcards">Interview flashcards</a><a href="#quiz">Knowledge check</a><a href="#revision">5-minute revision</a><div class="nav-head">Next chapters</div><a href="#roadmap">Milestone roadmap</a></nav><div class="sideprogress"><div class="meta">Your revision progress</div><div class="metric" id="side-progress">0%</div><div class="progress-track"><div class="progress-fill" id="side-fill"></div></div><p class="small" style="margin:9px 0 0">Saved on this browser.</p></div></aside>
+<aside class="sidebar" aria-label="Handbook navigation"><nav class="nav"><div class="nav-head">Handbook</div><a href="#top">Home</a><a href="#overview" class="current">Chapter 1 · Vector Search</a><a class="sub" href="#similarity">Similarity &amp; embeddings</a><a class="sub" href="#algorithms">Exact vs approximate search</a><a class="sub" href="#benchmark">Benchmark explorer</a><a class="sub" href="#implementation">Implementation</a><a class="sub" href="#production">Production decisions</a><a href="#retrieval" class="current">Chapter 2 · Retrieval evaluation</a><a class="sub" href="#fusion">Hybrid ranking lab</a><div class="nav-head">Practice</div><a href="#flashcards">Interview flashcards</a><a href="#quiz">Knowledge check</a><a href="#revision">5-minute revision</a><div class="nav-head">Next chapters</div><a href="#roadmap">Milestone roadmap</a></nav><div class="sideprogress"><div class="meta">Your revision progress</div><div class="metric" id="side-progress">0%</div><div class="progress-track"><div class="progress-fill" id="side-fill"></div></div><p class="small" style="margin:9px 0 0">Saved on this browser.</p></div></aside>
 <main class="content">
 <div class="hero"><div><div class="eyebrow">AI DevOps Study Buddy · Field notes</div><h1>AI &amp; Cloud Engineering — Interview Preparation Handbook</h1><p>Learn the concepts, understand the architecture, and explain the trade-offs using experiments you actually built.</p><a href="#overview">Start with vector search ↓</a></div><div class="hero-graphic" aria-label="Illustration: question leads to vector search, relevant context, grounded answer"><div class="node">User question</div><div class="arrow">↓</div><div class="node" style="background:#a9f0d722">Vector search</div><div class="arrow">↓</div><div class="node">Retrieved context</div><div class="arrow">↓</div><div class="node">Grounded answer</div></div></div>
-<div class="searchbox"><label for="search">Find a concept, question or topic</label><input id="search" type="search" placeholder="Try nprobe, cosine similarity, Recall@5…" autocomplete="off" aria-controls="search-results"><div class="search-results" id="search-results" hidden></div></div>
+<div class="searchbox"><label for="search">Find a concept, question or topic</label><input id="search" type="search" placeholder="Try BM25, GPU, cosine similarity, Recall@5…" autocomplete="off" aria-controls="search-results"><div class="search-results" id="search-results" hidden></div></div>
 <div class="chapter-strip"><div><strong>Chapter 1: Vector Search Engineering</strong><div class="meta">Manual cosine → FAISS Flat → HNSW → IVF</div></div><span class="pill">Experiment complete · 19 Dec 2026</span></div>
 
 <section id="overview" data-search="vector search RAG semantic lexical retrieval generation pipeline">
@@ -144,9 +160,74 @@ python benchmark_faiss_ivf.py</code></pre></div><p class="small">The embedding b
 <div class="callout warn"><strong>Benchmark limitations</strong><p>Synthetic random vectors, one dimension, one IVF nlist, fixed HNSW build parameters, single build timings, batch search rather than per-request latency. Real text embeddings may cluster differently. No semantic or answer-level quality was measured.</p></div>
 </section>
 
+<section id="retrieval" data-search="RAG evaluation hybrid retrieval BM25 Hit@1 Hit@3 MRR@3 lexical ranking Terraform state locking">
+<div class="section-no">Chapter 2 · Retrieval evaluation</div>
+<h2>Did the right chunk reach the model?</h2>
+<p class="lede">A GPU scheduling question exposed a gap in our exact search. FAISS put the labeled chunk at rank 36 out of 125. The answer model could only see the first three.</p>
+<div class="flow" aria-label="Hybrid retrieval pipeline">
+<div class="node">Question<small>Same text for both</small></div><div class="arrow">→</div>
+<div class="node">Two rankings<small>FAISS and BM25</small></div><div class="arrow">→</div>
+<div class="node">Rank fusion<small>Merge matching chunks</small></div><div class="arrow">→</div>
+<div class="node">Answer context<small>Up to three chunks</small></div>
+</div>
+<div class="grid2">
+<div class="mini"><strong>Why BM25 helped</strong><p>The target contained “dedicate”, “specific”, “nodes”, “GPU” and “workloads”. BM25 gave rare matches such as GPU more weight, accounted for chunk length and ranked the target first.</p></div>
+<div class="mini"><strong>Where FAISS helped</strong><p>The question about concurrent state modifications shared just “Terraform” and “state” with the locking chunk after tokenization. BM25 ranked it sixth. FAISS put it first.</p></div>
+</div>
+<h3>Read the 12-question replay</h3>
+<p>We took the first three recorded FAISS results for each v0.6 question, ran BM25 on the same chunks and fused the two lists. Each question has one expected source and chunk ID.</p>
+<div class="tablebox"><table class="retrieval-table" aria-label="Offline replay using three candidates per method">
+<thead><tr><th>Method</th><th class="num">Hit@1</th><th class="num">Hit@3</th><th class="num">MRR@3</th></tr></thead>
+<tbody>
+<tr><td>FAISS</td><td class="num">9/12</td><td class="num">10/12</td><td class="num">0.7778</td></tr>
+<tr><td>BM25</td><td class="num">10/12</td><td class="num">11/12</td><td class="num">0.8750</td></tr>
+<tr><td>Hybrid</td><td class="num">9/12</td><td class="num">12/12</td><td class="num">0.8611</td></tr>
+</tbody></table></div>
+<p><strong>Hit@3</strong> asks how often the target reached the first three. <strong>MRR@3</strong> also rewards better placement. A first-place target contributes 1, second contributes ½, third contributes ⅓ and a miss contributes 0. Average those contributions across all questions.</p>
+<div class="callout"><strong>Which method won?</strong><p>Hybrid found the most targets in three tries. BM25 put more targets first. A perfect Hit@3 on these 12 questions tells us little about new questions or whether an answer is grounded in the notes.</p></div>
+<p class="small">The replay uses recorded ranks and has no live latency measurement. BM25 also placed all six targets first on a separate question set. Live FAISS and hybrid results for those six questions are pending.</p>
+</section>
+
+<section id="fusion" data-search="reciprocal rank fusion RRF hybrid retrieval GPU taints tolerations NAT Gateway EFS storage candidate depth">
+<div class="section-no">Chapter 2 · Ranking lab</div>
+<h2>Why did a larger search miss the GPU chunk?</h2>
+<p>Reciprocal rank fusion (RRF) combines positions. A chunk receives one contribution for each list it appears in. A missing entry contributes zero. The sum gives the final score.</p>
+<div class="formula">Contribution = 1 / (60 + rank)</div>
+<p>For example, a chunk ranked first in FAISS and third in BM25 gets 1/61 + 1/63 = 0.032266. A chunk ranked first only in BM25 gets 1/61 = 0.016393. This lets the two methods vote without mixing their raw scores.</p>
+<div class="lab" id="fusion-lab">
+<h3>Replay a ranking</h3>
+<p class="small">Try three and ten candidates. The final answer always gets the first three results. The two input lists use the recorded FAISS ranks and local BM25 results.</p>
+<div class="controlbar">
+<div class="control"><label for="fusion-case">Scenario</label><select id="fusion-case"><option value="0">Dedicated GPU nodes</option><option value="1">Private subnet egress</option><option value="2">Shared filesystem</option></select></div>
+<div class="control"><label for="fusion-depth">Candidates per method · <output id="fusion-count" for="fusion-depth">3</output></label><input type="range" id="fusion-depth" min="3" max="10" step="1" value="3"></div>
+</div>
+<p id="fusion-question"></p>
+<div id="fusion-status" class="callout" role="status"></div>
+<ol id="fusion-results" aria-label="Final ranks and component ranks"></ol>
+<p class="small">The tinted row is the labeled target. A dash means the chunk was absent from that input list. Exact ties keep FAISS order, followed by BM25-only entries.</p>
+<noscript>Turn on JavaScript to change the candidate lists.</noscript>
+</div>
+<details><summary>Why does the GPU target drop from rank 2 to rank 4?</summary><div class="answer">With three candidates per method, just one competitor appears on both lists. With ten, three competitors get two contributions each. Our target still gets only one because FAISS ranked it 36th. The context cutoff stays at three.</div></details>
+<details><summary>How would you debug this in a real project?</summary><div class="answer">Check the label and the actual text, inspect both rankings, then change candidate depth while holding the final context size fixed. Test the result on fresh questions. A single expected chunk may capture only part of a useful answer.</div></details>
+<h3>Reproduce the experiment</h3>
+<p>Run from the project root. These commands use the v0.6 snapshot with no AWS calls.</p>
+<div class="codebox"><div class="codebar">Shell · offline replay<button class="copy" type="button">Copy</button></div><pre><code>python evaluate_retrieval.py --replay
+python evaluate_retrieval.py --replay --candidates 10 --ids aws_003 aws_004 k8s_003</code></pre></div>
+<p>To inspect lexical matches in Python, use the same chunk metadata as the vector index.</p>
+<div class="codebox"><div class="codebar">Python · local search<button class="copy" type="button">Copy</button></div><pre><code>from agent.bm25_search import BM25Index
+from agent.faiss_store import load_faiss_metadata
+
+index = BM25Index(load_faiss_metadata())
+for hit in index.search("dedicate nodes to GPU workloads"):
+    print(hit["source"], hit["chunk_id"], hit["matched_terms"])</code></pre></div>
+<p class="small"><a href="https://github.com/kbrepository/kb-ai-devops-study-buddy/blob/main/evaluation/README.md">Evaluation guide</a> · <a href="https://github.com/kbrepository/kb-ai-devops-study-buddy/blob/main/agent/hybrid_search.py">Fusion code</a> · <a href="https://github.com/kbrepository/kb-ai-devops-study-buddy/blob/main/evaluation/faiss_v0_6.json">Recorded rankings</a></p>
+</section>
+
 <section id="flashcards" data-search="interview questions flashcards FAQ answers FAISS RAG ANN scenario">
-<div class="section-no">07 · Interview practice</div><h2>Interview flashcards</h2><p class="lede">Say your answer aloud first, then tap to reveal a concise answer. Explain the project evidence wherever possible.</p>
+<div class="section-no">09 · Interview practice</div><h2>Interview flashcards</h2><p class="lede">Say your answer aloud first, then tap to reveal a concise answer. Explain the project evidence wherever possible.</p>
 <div id="cards">
+<details><summary>How did you compare vector and lexical search fairly?</summary><div class="answer">I kept chunk text, labels and the three-result cutoff fixed. I compared Hit@1, Hit@3 and MRR@3, then inspected rank changes. During a live comparison I can reuse a single query embedding for both FAISS and fusion.</div></details>
+<details><summary>Why use reciprocal rank fusion?</summary><div class="answer">BM25 and cosine similarity use different scales. RRF uses each chunk’s position in the two rankings. It rewards agreement, which can push a strong single-method match below the cutoff. The GPU case demonstrates this.</div></details>
 <details><summary>What is an embedding, and why use it in search?</summary><div class="answer">A dense numerical representation of text learned by an embedding model. Search can rank input by semantic proximity rather than exact terms. In my project Titan V2 produces 1,024-dimensional vectors for Markdown chunks and questions.</div></details>
 <details><summary>What is the difference between a vector index and a vector database?</summary><div class="answer">An index is a data structure/search algorithm for finding neighbors. A database or vector search service may add persistence, metadata filtering, concurrent updates, authentication, replicas and operational features. FAISS is primarily an indexing and search library; the project handles metadata separately.</div></details>
 <details><summary>Why normalize vectors for IndexFlatIP?</summary><div class="answer">With both vectors normalized to length one, inner product equals cosine similarity. This lets FlatIP rank exactly by cosine without magnitudes dominating. The query must be normalized as well as the documents.</div></details>
@@ -164,18 +245,21 @@ python benchmark_faiss_ivf.py</code></pre></div><p class="small">The embedding b
 </section>
 
 <section id="quiz" data-search="quiz MCQ true false scenario knowledge check practice assessment">
-<div class="section-no">08 · Knowledge check</div><h2>Test your understanding</h2><p class="lede">Answer each question to get immediate feedback. Your selections and checklist are saved locally when browser storage is available.</p><div id="quiz-list"></div><noscript><p>Enable JavaScript to take the interactive quiz. The flashcards and revision summary remain readable without it.</p></noscript><div class="scoreline"><strong id="quiz-score" aria-live="polite">0 / 10 correct · 0 answered</strong><button id="reset-quiz" type="button">Reset quiz</button></div>
+<div class="section-no">10 · Knowledge check</div><h2>Test your understanding</h2><p class="lede">Answer each question to get immediate feedback. Your selections and checklist are saved locally when browser storage is available.</p><div id="quiz-list"></div><noscript><p>Enable JavaScript to take the interactive quiz. The flashcards and revision summary remain readable without it.</p></noscript><div class="scoreline"><strong id="quiz-score" aria-live="polite">0 / 13 correct · 0 answered</strong><button id="reset-quiz" type="button">Reset quiz</button></div>
 </section>
 
 <section id="revision" data-search="revision 5 minute summary checklist progress">
-<div class="section-no">09 · Quick revision</div><h2>Five-minute interview refresh</h2><ol><li>Embeddings represent text as vectors. Titan V2 uses 1,024 dimensions here.</li><li>Normalize document and query vectors; cosine equals inner product for unit vectors.</li><li>FlatIP is exhaustive and exact; HNSW uses a graph; IVFFlat partitions vectors into trained lists.</li><li>HNSW tunes efSearch; IVF tunes nprobe. More exploration generally means more recall and latency.</li><li>Recall@K means exact-neighbor agreement, not semantic relevance or answer correctness.</li><li>Use same workload and metric for comparisons. Benchmark against exact search and measure end-to-end quality separately.</li><li>In the project, ~125 real vectors justify Flat IP. The HNSW and IVF work was a scaling experiment with synthetic vectors.</li></ol>
-<h3>Revision checklist</h3><p class="small">Check an item only when you can explain it without notes. Progress is stored in this browser, not synced to GitHub.</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="revision-fill"></div></div><p class="meta" id="revision-status" style="margin-top:9px" aria-live="polite">0 of 9 concepts revised</p>
-<div id="checklist"><label class="checkitem"><input type="checkbox" data-check="pipeline"><span>Explain offline indexing vs online retrieval and generation.</span></label><label class="checkitem"><input type="checkbox" data-check="metric"><span>Explain cosine, inner product, normalization and dimension matching.</span></label><label class="checkitem"><input type="checkbox" data-check="flat"><span>Describe IndexFlatIP and why it is our exact baseline.</span></label><label class="checkitem"><input type="checkbox" data-check="hnsw"><span>Explain HNSW graph search, M, efConstruction and efSearch.</span></label><label class="checkitem"><input type="checkbox" data-check="ivf"><span>Explain IVF training, centroids, nlist, nprobe and full-list search.</span></label><label class="checkitem"><input type="checkbox" data-check="recall"><span>Calculate Recall@5 from two sets of vector IDs.</span></label><label class="checkitem"><input type="checkbox" data-check="benchmark"><span>Explain the actual 100k-vector benchmark and its limitations.</span></label><label class="checkitem"><input type="checkbox" data-check="decision"><span>Defend the decision to keep Flat IP for ~125 indexed vectors.</span></label><label class="checkitem"><input type="checkbox" data-check="debug"><span>Describe how to debug retrieval and generation separately.</span></label></div><button type="button" id="reset-progress" style="margin-top:14px">Reset revision checklist</button>
+<div class="section-no">11 · Quick revision</div><h2>Five-minute interview refresh</h2><ol><li>Embeddings represent text as vectors. Titan V2 uses 1,024 dimensions here.</li><li>Normalize document and query vectors; cosine equals inner product for unit vectors.</li><li>FlatIP is exhaustive and exact; HNSW uses a graph; IVFFlat partitions vectors into trained lists.</li><li>HNSW tunes efSearch; IVF tunes nprobe. More exploration generally means more recall and latency.</li><li>Recall@K means exact-neighbor agreement, not semantic relevance or answer correctness.</li><li>Use same workload and metric for comparisons. Benchmark against exact search and measure end-to-end quality separately.</li><li>In the project, ~125 real vectors justify Flat IP. The HNSW and IVF work was a scaling experiment with synthetic vectors.</li></ol>
+<h3>Revision checklist</h3><p class="small">Check an item only when you can explain it without notes. Progress is stored in this browser, not synced to GitHub.</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="revision-fill"></div></div><p class="meta" id="revision-status" style="margin-top:9px" aria-live="polite">0 of 12 concepts revised</p>
+<div id="checklist"><label class="checkitem"><input type="checkbox" data-check="pipeline"><span>Explain offline indexing vs online retrieval and generation.</span></label><label class="checkitem"><input type="checkbox" data-check="metric"><span>Explain cosine, inner product, normalization and dimension matching.</span></label><label class="checkitem"><input type="checkbox" data-check="flat"><span>Describe IndexFlatIP and why it is our exact baseline.</span></label><label class="checkitem"><input type="checkbox" data-check="hnsw"><span>Explain HNSW graph search, M, efConstruction and efSearch.</span></label><label class="checkitem"><input type="checkbox" data-check="ivf"><span>Explain IVF training, centroids, nlist, nprobe and full-list search.</span></label><label class="checkitem"><input type="checkbox" data-check="recall"><span>Calculate Recall@5 from two sets of vector IDs.</span></label><label class="checkitem"><input type="checkbox" data-check="benchmark"><span>Explain the actual 100k-vector benchmark and its limitations.</span></label><label class="checkitem"><input type="checkbox" data-check="decision"><span>Defend the decision to keep Flat IP for ~125 indexed vectors.</span></label><label class="checkitem"><input type="checkbox" data-check="debug"><span>Describe how to debug retrieval and generation separately.</span></label>
+<label class="checkitem"><input type="checkbox" data-check="retrieval-bm25"><span>Explain why BM25 found the GPU chunk and struggled with state locking.</span></label>
+<label class="checkitem"><input type="checkbox" data-check="retrieval-rrf"><span>Calculate an RRF score from two ranks and explain the candidate cutoff.</span></label>
+<label class="checkitem"><input type="checkbox" data-check="retrieval-mrr"><span>Calculate Hit@3 and MRR@3 and explain what a single label can miss.</span></label></div><button type="button" id="reset-progress" style="margin-top:14px">Reset revision checklist</button>
 </section>
 <section id="roadmap" data-search="roadmap future milestones RAG evaluation agents MCP cloud deployment">
-<h2>Handbook roadmap</h2><p>We will publish chapters as practical milestones are documented. The following topics are not yet complete handbook chapters.</p><div class="roadmap"><div class="road-item"><div><strong>Vector Search Engineering</strong><span class="small">FAISS Flat, HNSW, IVF and benchmarking</span></div><span class="pill">Available</span></div><div class="road-item"><div><strong>RAG Fundamentals</strong><span class="small">Retrieval pipeline, lexical retrieval, chunking, context creation</span></div><span class="meta">Planned chapter</span></div><div class="road-item"><div><strong>Embeddings &amp; Semantic Retrieval</strong><span class="small">Embedding models, chunk design and relevance</span></div><span class="meta">Planned chapter</span></div><div class="road-item"><div><strong>RAG Evaluation</strong><span class="small">Evaluation datasets, relevance, answer correctness and faithfulness</span></div><span class="meta">Next milestone</span></div><div class="road-item"><div><strong>AI Agents</strong><span class="small">Tool use, orchestration, validation and observability</span></div><span class="meta">Upcoming</span></div><div class="road-item"><div><strong>Model Context Protocol (MCP)</strong><span class="small">Read-only evidence, tools, permissions and safe integration</span></div><span class="meta">Upcoming</span></div><div class="road-item"><div><strong>Cloud Deployment &amp; Operations</strong><span class="small">AWS infrastructure, IaC, security, reliability and costs</span></div><span class="meta">Upcoming</span></div></div>
+<h2>Handbook roadmap</h2><p>We will publish chapters as practical milestones are documented. The first two chapters are available for practice.</p><div class="roadmap"><div class="road-item"><div><strong>Vector Search Engineering</strong><span class="small">FAISS Flat, HNSW, IVF and benchmarking</span></div><span class="pill">Available</span></div><div class="road-item"><div><strong><a href="#retrieval">Retrieval Evaluation</a></strong><span class="small">BM25, reciprocal rank fusion and a recorded comparison</span></div><span class="pill">Available</span></div><div class="road-item"><div><strong>RAG Fundamentals</strong><span class="small">Retrieval pipeline, lexical retrieval, chunking, context creation</span></div><span class="meta">Planned chapter</span></div><div class="road-item"><div><strong>Embeddings &amp; Semantic Retrieval</strong><span class="small">Embedding models, chunk design and relevance</span></div><span class="meta">Planned chapter</span></div><div class="road-item"><div><strong>RAG Answer Evaluation</strong><span class="small">Answer correctness, grounding and faithfulness</span></div><span class="meta">Next milestone</span></div><div class="road-item"><div><strong>AI Agents</strong><span class="small">Tool use, orchestration, validation and observability</span></div><span class="meta">Upcoming</span></div><div class="road-item"><div><strong>Model Context Protocol (MCP)</strong><span class="small">Read-only evidence, tools, permissions and safe integration</span></div><span class="meta">Upcoming</span></div><div class="road-item"><div><strong>Cloud Deployment &amp; Operations</strong><span class="small">AWS infrastructure, IaC, security, reliability and costs</span></div><span class="meta">Upcoming</span></div></div>
 <p class="small">The roadmap is for this handbook; it does not override the application's milestone documentation.</p><a href="https://github.com/kbrepository/kb-ai-devops-study-buddy/blob/main/docs/milestones.md">Project milestones ↗</a></section>
-<footer class="foot">AI DevOps Study Buddy · Handbook v0.1 · 19 December 2026<br>Based on the project's documented experiments. <a href="https://github.com/kbrepository/kb-ai-devops-study-buddy">GitHub repository</a><a href="#top" class="toplink">Back to top ↑</a></footer>
+<footer class="foot">AI DevOps Study Buddy · Handbook v0.2 · 23 December 2026<br>Based on the project's documented experiments. <a href="https://github.com/kbrepository/kb-ai-devops-study-buddy">GitHub repository</a><a href="#top" class="toplink">Back to top ↑</a></footer>
 </main></div>
 <script>
 (function(){
@@ -189,7 +273,7 @@ const theme=state.theme||(window.matchMedia("(prefers-color-scheme: dark)").matc
 function themeSet(value){document.documentElement.dataset.theme=value;$("theme").textContent=value==="dark"?"Light mode":"Dark mode";$("theme").setAttribute("aria-pressed",String(value==="dark"))}
 themeSet(theme);
 $("theme").addEventListener("click",()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";themeSet(state.theme);persist()});
-$("jump").addEventListener("change",()=>{const el=$($("jump").value);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+$("jump").addEventListener("change",()=>{const el=$($("jump").value);if(el)el.scrollIntoView({behavior:"auto",block:"start"})});
 const sections=Array.from(document.querySelectorAll("main section"));
 const search=$("search"), results=$("search-results");
 function renderSearch(){const term=search.value.trim().toLowerCase();results.replaceChildren();if(!term){results.hidden=true;return}const hits=sections.filter(s=>(s.dataset.search+" "+s.innerText).toLowerCase().includes(term));if(!hits.length){const p=document.createElement("p");p.textContent="No matching sections.";results.append(p)}else{for(const s of hits){const a=document.createElement("a");a.href="#"+s.id;a.textContent=s.querySelector("h2").textContent;a.addEventListener("click",()=>{search.value="";results.hidden=true});results.append(a)}}results.hidden=false}
@@ -205,6 +289,139 @@ const bench={flat:[{p:"Exact search",time:738.137,recall:100,speed:1}],hnsw:[{p:
 function drawBench(){const type=$("algo").value, d=bench[type][Number($("parameter").value)||0],name={hnsw:"HNSW",ivf:"IVF",flat:"Flat IP"}[type];$("recall-value").textContent=d.recall.toFixed(1)+"%";$("latency-value").textContent=d.time.toFixed(2)+" ms";$("speed-value").textContent=d.speed.toFixed(2)+"×";$("recall-label").textContent=name;$("latency-label").textContent=name;$("recall-bar").style.width=d.recall+"%";$("latency-bar").style.width=d.time/738.137*100+"%";$("recall-bar-text").textContent=d.recall.toFixed(1)+"%";$("latency-bar-text").textContent=d.time.toFixed(2)+" ms";$("bench-insight").textContent=type==="flat"?"Exact baseline: all indexed vectors are considered.":type==="ivf"&&d.p==="100"?"Every IVF list was probed. Exact recall was restored, but the speedup was almost gone.":"This setting recovered "+d.recall.toFixed(1)+"% of exact top-five neighbors and was "+d.speed.toFixed(2)+"× faster than Flat for this specific batch."}
 function setParams(){const type=$("algo").value;$("param-label").textContent=type==="hnsw"?"efSearch":type==="ivf"?"nprobe (nlist = 100)":"Search mode";$("parameter").replaceChildren();bench[type].forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=d.p;$("parameter").append(o)});$("parameter").disabled=type==="flat";$("parameter").value=type==="hnsw"?"1":type==="ivf"?"3":"0";drawBench()}
 $("algo").addEventListener("change",setParams);$("parameter").addEventListener("change",drawBench);setParams();
+const fusionCases=[
+  {
+    "question": "How can I dedicate specific Kubernetes nodes exclusively to GPU workloads?",
+    "topic": "The taints and tolerations chunk",
+    "target": "kubernetes/scheduling.md#4",
+    "faiss": [
+      "kubernetes/architecture.md#4",
+      "kubernetes/fundamentals.md#2",
+      "kubernetes/autoscaling.md#2",
+      "kubernetes/workload.md#2",
+      "kubernetes/architecture.md#2",
+      "kubernetes/namespace.md#2",
+      "kubernetes/architecture.md#3",
+      "kubernetes/scheduling.md#5",
+      "kubernetes/fundamentals.md#1",
+      "kubernetes/workload.md#3"
+    ],
+    "bm25": [
+      "kubernetes/scheduling.md#4",
+      "kubernetes/architecture.md#3",
+      "kubernetes/architecture.md#4",
+      "aws/compute.md#2",
+      "kubernetes/namespace.md#3",
+      "kubernetes/storage.md#2",
+      "kubernetes/autoscaling.md#3",
+      "kubernetes/scheduling.md#3",
+      "kubernetes/fundamentals.md#2",
+      "aws/cost-optimization.md#1"
+    ]
+  },
+  {
+    "question": "My EC2 instances in a private subnet need to download packages without accepting inbound internet connections. What should I use?",
+    "topic": "The NAT gateway chunk",
+    "target": "aws/networking.md#2",
+    "faiss": [
+      "aws/networking.md#3",
+      "aws/networking.md#4",
+      "aws/iam.md#1",
+      "aws/networking.md#2",
+      "aws/compute.md#2",
+      "aws/compute.md#3",
+      "aws/storage.md#3",
+      "kubernetes/networking.md#2",
+      "aws/messaging.md#4",
+      "aws/storage.md#2"
+    ],
+    "bm25": [
+      "aws/networking.md#2",
+      "aws/iam.md#1",
+      "aws/networking.md#3",
+      "aws/compute.md#3",
+      "terraform/state.md#2",
+      "aws/networking.md#4",
+      "aws/cost-optimization.md#1",
+      "aws/compute.md#2",
+      "terraform/modules.md#3",
+      "aws/compute.md#4"
+    ]
+  },
+  {
+    "question": "Multiple EC2 instances across availability zones need to share the same filesystem. Which storage service should I choose?",
+    "topic": "The EFS chunk",
+    "target": "aws/storage.md#4",
+    "faiss": [
+      "aws/storage.md#3",
+      "aws/compute.md#2",
+      "aws/storage.md#4",
+      "aws/compute.md#3",
+      "aws/storage.md#2",
+      "aws/databases.md#2",
+      "aws/iam.md#1",
+      "aws/storage.md#1",
+      "kubernetes/networking.md#2",
+      "terraform/state.md#4"
+    ],
+    "bm25": [
+      "aws/storage.md#4",
+      "kubernetes/scheduling.md#3",
+      "kubernetes/workload.md#2",
+      "aws/databases.md#2",
+      "aws/iam.md#1",
+      "aws/compute.md#3",
+      "aws/compute.md#6",
+      "aws/storage.md#3",
+      "terraform/fundamentals.md#5",
+      "aws/compute.md#2"
+    ]
+  }
+];
+function updateFusion(){
+  const entry=fusionCases[Number($("fusion-case").value)];
+  const depth=Number($("fusion-depth").value);
+  $("fusion-count").value=String(depth);
+  $("fusion-question").textContent=entry.question;
+  const candidates=new Map();
+  for(const method of ["faiss","bm25"]){
+    entry[method].slice(0,depth).forEach((key,i)=>{
+      if(!candidates.has(key))candidates.set(key,{key,score:0});
+      const item=candidates.get(key);
+      item[method]=i+1;
+      item.score+=1/(60+i+1);
+    });
+  }
+  const ordered=Array.from(candidates.values()).sort((a,b)=>b.score-a.score);
+  const rank=ordered.findIndex(item=>item.key===entry.target)+1;
+  const status=$("fusion-status");
+  status.classList.toggle("miss",rank>3);
+  status.textContent=entry.topic+" ranks "+rank+(rank<=3?" and reaches the answer context.":" and misses the three-chunk cutoff.");
+  const list=$("fusion-results");
+  list.replaceChildren();
+  ordered.forEach((item,i)=>{
+    const target=item.key===entry.target;
+    if(i>=3&&!target)return;
+    const line=document.createElement("li");
+    line.classList.toggle("target",target);
+    line.classList.toggle("excluded",i>=3);
+    const position=document.createElement("span");
+    position.className="place";
+    position.textContent=String(i+1);
+    const info=document.createElement("div");
+    const title=document.createElement("strong");
+    const [folder,file]=item.key.split("/");
+    title.append(folder+"/",document.createElement("wbr"),file.replace("#"," · chunk ")+(target?" · Target":""));
+    const scores=document.createElement("small");
+    scores.textContent="FAISS "+(item.faiss||"—")+" · BM25 "+(item.bm25||"—")+" · RRF "+item.score.toFixed(6);
+    info.append(title,scores);
+    line.append(position,info);
+    list.append(line);
+  });
+}
+$("fusion-depth").addEventListener("input",updateFusion);
+$("fusion-case").addEventListener("change",updateFusion);
+updateFusion();
 const questions=[
 {id:"q1",q:"Which step transforms text into a numerical vector?",o:["FAISS IndexFlatIP","Embedding model","LLM answer decoding","IVF nprobe"],a:1,e:"The embedding model converts text into a numeric representation. FAISS indexes and searches those vectors."},
 {id:"q2",q:"True or false: Inner-product ranking equals cosine ranking when both vectors are L2-normalized.",o:["True","False"],a:0,e:"For nonzero unit vectors, their norms equal one and cosine is their inner product."},
@@ -215,7 +432,10 @@ const questions=[
 {id:"q7",q:"Scenario: Our nprobe=1 benchmark achieves 43.56× speedup with 3.4% Recall@5. What should you conclude?",o:["It is always the best production setting","It is fast but missed most exact neighbors; evaluate quality requirements","The LLM will answer 3.4% correctly","Recall does not matter"],a:1,e:"This is a recall/latency trade-off, not a guarantee of answer correctness or an automatic production choice."},
 {id:"q8",q:"Which index should remain the primary choice for the Study Buddy's ~125 real vectors?",o:["HNSW because it is more sophisticated","IVF with a large nlist","IndexFlatIP because exhaustive search is inexpensive here","Always a managed vector database"],a:2,e:"Flat IP remains simple and exact at this scale. HNSW and IVF were scaling experiments."},
 {id:"q9",q:"True or false: 100% ANN Recall@5 proves that the retrieved text is relevant to real user questions.",o:["True","False"],a:1,e:"It only proves exact-neighbor agreement under the benchmark metric. Semantic relevance and answer quality require separate evaluation."},
-{id:"q10",q:"Scenario: FAISS returns a valid vector ID but the source text is from another document. What should you inspect first?",o:["Increase model temperature","Change nprobe","Index and metadata order/version alignment","Increase token limit"],a:2,e:"Vector IDs reference the metadata array. A mismatched or out-of-sync index/metadata pair can retrieve unrelated source text."}
+{id:"q10",q:"Scenario: FAISS returns a valid vector ID but the source text is from another document. What should you inspect first?",o:["Increase model temperature","Change nprobe","Index and metadata order/version alignment","Increase token limit"],a:2,e:"Vector IDs reference the metadata array. A mismatched or out-of-sync index/metadata pair can retrieve unrelated source text."},
+{id:"retrieval-q1",q:"The target appears at ranks 1, 2 and 4 across three questions. What is MRR@3?",o:["0.5000","0.5833","0.6667"],a:0,e:"The rank 4 case contributes zero. (1 + 0.5 + 0) / 3 = 0.5."},
+{id:"retrieval-q2",q:"Why can a larger candidate pool lower hybrid Hit@3?",o:["It changes the stored embeddings","More competitors can earn contributions from both lists","The answer model changes the ranks"],a:1,e:"The final cutoff stays at three. In the GPU replay, three competitors each received two contributions."},
+{id:"retrieval-q3",q:"Why can BM25 help with a query about GPU workloads?",o:["It embeds GPU using Titan","It rewards matches for rare terms in the notes","It automatically expands every synonym"],a:1,e:"GPU appears in few chunks, so an exact match carries more weight. Paraphrases without shared terms can still be missed."}
 ];
 function scoreQuiz(){let answered=0,correct=0;questions.forEach(q=>{if(Number.isInteger(state.quiz[q.id])&&state.quiz[q.id]>=0&&state.quiz[q.id]<q.o.length){answered++;if(state.quiz[q.id]===q.a)correct++}});$("quiz-score").textContent=correct+" / "+questions.length+" correct · "+answered+" answered"}
 function updateFeedback(q,field){const f=field.querySelector(".feedback");const value=state.quiz[q.id];if(!Number.isInteger(value)||value<0||value>=q.o.length){f.textContent="";f.className="feedback";return}const right=value===q.a;f.className="feedback "+(right?"good":"bad");f.textContent=(right?"Correct. ":"Not quite. ")+q.e}
