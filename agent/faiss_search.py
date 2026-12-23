@@ -8,30 +8,28 @@ from agent.faiss_store import (
 )
 
 
-def faiss_search(query, top_k=3):
-    # 1. Convert the user's question into an embedding
+def faiss_search(query, top_k=3, *, metadata=None, index=None):
+    # An evaluation run can reuse the same index and metadata for all queries.
+    if top_k < 1:
+        raise ValueError("top_k must be positive.")
+    if metadata is None:
+        metadata = load_faiss_metadata()
+    if index is None:
+        index = load_faiss_index()
+    if not metadata or index.ntotal != len(metadata):
+        raise ValueError("FAISS index and metadata are empty or out of sync.")
+
     query_embedding = get_embedding(query)
+    if len(query_embedding) != index.d:
+        raise ValueError("Query embedding dimension does not match the FAISS index.")
 
-    # 2. Convert it to a NumPy matrix expected by FAISS
-    query_vector = np.array(
-        [query_embedding],
-        dtype="float32"
-    )
+    # Convert to a NumPy matrix and normalize for cosine similarity.
+    query_vector = np.array([query_embedding], dtype="float32")
 
-    # 3. Normalize so inner product behaves like cosine similarity
     faiss.normalize_L2(query_vector)
 
-    # 4. Load our existing FAISS index + metadata
-    index = load_faiss_index()
-    metadata = load_faiss_metadata()
+    scores, indices = index.search(query_vector, min(top_k, index.ntotal))
 
-    # 5. Ask FAISS for the nearest vectors
-    scores, indices = index.search(
-        query_vector,
-        top_k
-    )
-
-    # 6. Convert FAISS results back into useful chunks
     results = []
 
     for score, index_id in zip(scores[0], indices[0]):
@@ -40,12 +38,14 @@ def faiss_search(query, top_k=3):
 
         item = metadata[index_id]
 
-        results.append({
-            "source": item["source"],
-            "chunk_id": item["chunk_id"],
-            "score": float(score),
-            "content": item["content"],
-        })
+        results.append(
+            {
+                "source": item["source"],
+                "chunk_id": item["chunk_id"],
+                "score": float(score),
+                "content": item["content"],
+            }
+        )
 
     return results
 

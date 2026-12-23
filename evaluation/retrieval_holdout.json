@@ -1,0 +1,38 @@
+[
+    {
+        "id": "holdout_aws_001",
+        "question": "One published message should fan out to several SQS queues and a Lambda function. Which service fits?",
+        "expected_source": "aws/messaging.md",
+        "expected_chunk_id": 3
+    },
+    {
+        "id": "holdout_aws_002",
+        "question": "Where would I audit who made an AWS API call and when it happened?",
+        "expected_source": "aws/monitoring.md",
+        "expected_chunk_id": 3
+    },
+    {
+        "id": "holdout_k8s_001",
+        "question": "I want one log collector pod on every node, including new nodes. Which workload object should I use?",
+        "expected_source": "kubernetes/workload.md",
+        "expected_chunk_id": 5
+    },
+    {
+        "id": "holdout_k8s_002",
+        "question": "How do RoleBinding and ClusterRoleBinding differ in scope?",
+        "expected_source": "kubernetes/namespace.md",
+        "expected_chunk_id": 3
+    },
+    {
+        "id": "holdout_tf_001",
+        "question": "How can I list Terraform workspaces and switch to the staging workspace?",
+        "expected_source": "terraform/workspaces.md",
+        "expected_chunk_id": 0
+    },
+    {
+        "id": "holdout_tf_002",
+        "question": "Which Terraform command downloads provider plugins and sets up the backend in a new working directory?",
+        "expected_source": "terraform/workflow.md",
+        "expected_chunk_id": 2
+    }
+]
