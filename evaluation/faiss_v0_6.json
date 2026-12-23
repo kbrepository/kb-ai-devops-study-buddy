@@ -1,0 +1,88 @@
+{
+    "description": "Recorded v0.6 console output. Each row is [source, chunk_id, rounded cosine]. Ordered top 3 for all 12 queries, extended to top 10 for the three failures investigated separately.",
+    "metadata_sha256": "d6a256d5ae8732850b6b3e0bff97ef949829865028e6895e417abf796469fe3f",
+    "dataset_sha256": "790dc32ab131f4377934c19a588563f36203a1b78434cb5d1cdbba27b0e14050",
+    "rankings": {
+        "aws_001": [
+            ["aws/iam.md", 1, 0.8000],
+            ["aws/storage.md", 2, 0.4218],
+            ["aws/storage.md", 1, 0.3540]
+        ],
+        "aws_002": [
+            ["aws/iam.md", 1, 0.6791],
+            ["aws/security.md", 2, 0.4388],
+            ["aws/storage.md", 2, 0.3967]
+        ],
+        "k8s_001": [
+            ["kubernetes/monitoring.md", 4, 0.5561],
+            ["kubernetes/monitoring.md", 1, 0.2082],
+            ["aws/monitoring.md", 1, 0.2025]
+        ],
+        "tf_001": [
+            ["terraform/state.md", 2, 0.7884],
+            ["terraform/fundamentals.md", 1, 0.7503],
+            ["terraform/state.md", 1, 0.7489]
+        ],
+        "tf_002": [
+            ["terraform/state.md", 3, 0.6240],
+            ["terraform/state.md", 5, 0.5319],
+            ["terraform/state.md", 2, 0.5271]
+        ],
+        "tf_003": [
+            ["terraform/state.md", 5, 0.4755],
+            ["terraform/fundamentals.md", 1, 0.4213],
+            ["terraform/fundamentals.md", 4, 0.4188]
+        ],
+        "aws_003": [
+            ["aws/networking.md", 3, 0.3992],
+            ["aws/networking.md", 4, 0.3960],
+            ["aws/iam.md", 1, 0.3654],
+            ["aws/networking.md", 2, 0.3517],
+            ["aws/compute.md", 2, 0.3281],
+            ["aws/compute.md", 3, 0.3126],
+            ["aws/storage.md", 3, 0.2947],
+            ["kubernetes/networking.md", 2, 0.2548],
+            ["aws/messaging.md", 4, 0.2386],
+            ["aws/storage.md", 2, 0.2361]
+        ],
+        "aws_004": [
+            ["aws/storage.md", 3, 0.4908],
+            ["aws/compute.md", 2, 0.4411],
+            ["aws/storage.md", 4, 0.4355],
+            ["aws/compute.md", 3, 0.3997],
+            ["aws/storage.md", 2, 0.3559],
+            ["aws/databases.md", 2, 0.3096],
+            ["aws/iam.md", 1, 0.3086],
+            ["aws/storage.md", 1, 0.2812],
+            ["kubernetes/networking.md", 2, 0.2776],
+            ["terraform/state.md", 4, 0.2728]
+        ],
+        "k8s_002": [
+            ["kubernetes/scheduling.md", 2, 0.3413],
+            ["kubernetes/monitoring.md", 4, 0.2155],
+            ["kubernetes/architecture.md", 4, 0.2154]
+        ],
+        "k8s_003": [
+            ["kubernetes/architecture.md", 4, 0.3688],
+            ["kubernetes/fundamentals.md", 2, 0.3421],
+            ["kubernetes/autoscaling.md", 2, 0.3347],
+            ["kubernetes/workload.md", 2, 0.3214],
+            ["kubernetes/architecture.md", 2, 0.3032],
+            ["kubernetes/namespace.md", 2, 0.3019],
+            ["kubernetes/architecture.md", 3, 0.2926],
+            ["kubernetes/scheduling.md", 5, 0.2828],
+            ["kubernetes/fundamentals.md", 1, 0.2817],
+            ["kubernetes/workload.md", 3, 0.2641]
+        ],
+        "tf_004": [
+            ["terraform/dependencies.md", 2, 0.5085],
+            ["terraform/fundamentals.md", 4, 0.4843],
+            ["terraform/dependencies.md", 5, 0.4680]
+        ],
+        "tf_005": [
+            ["terraform/dependencies.md", 5, 0.6532],
+            ["terraform/workflow.md", 5, 0.5468],
+            ["terraform/dependencies.md", 4, 0.4756]
+        ]
+    }
+}
