@@ -3,9 +3,9 @@
 from agent.bm25_search import BM25Index
 from agent.faiss_store import load_faiss_metadata
 
+## RRF Reciprocal Rank Fusion, a simple way to mix search results from different tools into one final list
 CANDIDATE_K = 10
 RRF_K = 60
-
 
 def reciprocal_rank_fusion(faiss_results, bm25_results, top_k=3, rrf_k=RRF_K):
     """Sum one reciprocal rank per retriever for each (source, chunk_id)."""
