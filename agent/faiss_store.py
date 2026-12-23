@@ -1,17 +1,16 @@
 import json
 from pathlib import Path
 
-import faiss
-import numpy as np
-
 from agent.vector_store import load_vectors
-
 
 FAISS_INDEX_FILE = Path("data/faiss_index.bin")
 FAISS_METADATA_FILE = Path("data/faiss_metadata.json")
 
 
 def build_faiss_index():
+    import faiss
+    import numpy as np
+
     # Loads chunks, each contains chunks, embeddings, and metadata.
     vectors = load_vectors()
 
@@ -51,6 +50,8 @@ def build_faiss_index():
 
 
 def load_faiss_index():
+    import faiss
+
     if not FAISS_INDEX_FILE.exists():
         raise FileNotFoundError("FAISS index not found. Build it first.")
 
@@ -58,5 +59,5 @@ def load_faiss_index():
 
 
 def load_faiss_metadata():
-    with open(FAISS_METADATA_FILE, "r") as file:
+    with open(FAISS_METADATA_FILE, "r", encoding="utf-8") as file:
         return json.load(file)

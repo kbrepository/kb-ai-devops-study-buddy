@@ -1,27 +1,29 @@
 import streamlit as st
+from botocore.exceptions import BotoCoreError, ClientError
 
-from agent.planner import generate_study_plan
+from agent.bedrock_client import (
+    evaluate_answer_with_ai,
+    generate_ai_interview_questions,
+    generate_ai_study_plan,
+    generate_notes_answer,
+)
+from agent.bm25_search import BM25Index
+from agent.evaluation_history import get_evaluation_history, save_ai_evaluation
+from agent.evaluator import evaluate_answer
+from agent.faiss_search import faiss_search
+from agent.faiss_store import load_faiss_metadata
+from agent.hybrid_search import CANDIDATE_K, hybrid_search
 from agent.interviewer import get_interview_questions
 from agent.memory import (
     add_study_session,
     add_weak_topic,
-    view_progress,
-    get_recommended_topic,
     get_latest_session_summary,
+    get_recommended_topic,
+    view_progress,
 )
-from agent.evaluator import evaluate_answer
+from agent.planner import generate_study_plan
 from agent.roadmap import generate_learning_path
-# from agent.bedrock_client import generate_ai_interview_questions, evaluate_answer_with_ai
 from agent.usage_tracker import get_usage_summary
-from agent.evaluation_history import save_ai_evaluation, get_evaluation_history
-from agent.bedrock_client import (
-    generate_ai_interview_questions,
-    evaluate_answer_with_ai,
-    generate_ai_study_plan,
-    answer_from_notes,
-    answer_from_notes_semantic,
-    answer_from_notes_faiss
-)
 
 st.set_page_config(
     page_title="KB AI DevOps Study Buddy",
@@ -57,7 +59,7 @@ menu = st.sidebar.radio(
         "AI Answer Evaluation",
         "Evaluation History",
         "AI Study Plan",
-        "AI Notes Assistant (FAISS RAG)"
+        "AI Notes Assistant (RAG)"
     ],
 )
 
@@ -254,44 +256,78 @@ elif menu == "AI Study Plan":
                 st.error("Failed to generate AI study plan.")
                 st.exception(error)
 
-# elif menu == "Notes Assistant":
-#     question = st.text_input(
-#         "Ask a question"
-#     )
-
-#     if st.button("Search Notes"):
-#         answer = answer_from_notes(question)
-#         st.markdown(answer)
-elif menu == "AI Notes Assistant (FAISS RAG)":
-    st.header("AI Notes Assistant (FAISS RAG)")
-
+elif menu == "AI Notes Assistant (RAG)":
+    st.header("AI Notes Assistant")
+    score_labels = {"FAISS": "Cosine similarity", "BM25": "BM25 score", "Hybrid": "RRF score"}
+    method = st.radio("Retrieval method", list(score_labels), horizontal=True)
+    if method == "Hybrid":
+        candidate_k = st.number_input(
+            "Candidates per retriever", min_value=3, value=CANDIDATE_K, step=1,
+            help="Fuse the two ranked lists and keep up to three chunks for the answer.",
+        )
     question = st.text_input(
         "Ask a question",
-        placeholder="Example: How should EC2 securely access S3?"
+        placeholder="Example: How can I dedicate Kubernetes nodes to GPU workloads?",
+    ).strip()
+    generate = st.checkbox(
+        "Generate an answer with Amazon Bedrock",
+        value=method != "BM25", key=f"generate_{method}",
     )
+    if method == "BM25":
+        st.caption("BM25 searches locally. Only answer generation uses Bedrock.")
+    else:
+        st.caption("Search uses one Titan query embedding. Answer generation is optional.")
 
     if st.button("Search Notes"):
         if not question:
             st.warning("Please enter a question.")
-        else:
-            with st.spinner("Searching notes using FAISS semantic retrieval..."):
-                try:
-                    answer, results, context = answer_from_notes_faiss(question)
+            st.stop()
 
+        with st.spinner(f"Searching notes with {method}..."):
+            try:
+                if method == "Hybrid":
+                    results = hybrid_search(question, candidate_k=candidate_k)
+                elif method == "BM25":
+                    results = BM25Index(load_faiss_metadata()).search(question)
+                else:
+                    results = faiss_search(question)
+            except (BotoCoreError, ClientError, OSError, RuntimeError, ValueError) as error:
+                st.error(f"{method} retrieval failed. {error}")
+                st.stop()
+
+        if not results:
+            st.info("No matching chunks. Try different terms or a different retrieval method.")
+            st.stop()
+
+        # Keep ranking diagnostics in the UI. Give every method the same context format.
+        context = "\n---\n".join(
+            f"Source: {hit['source']}\nChunk ID: {hit['chunk_id']}\n\n{hit['content'].rstrip()}"
+            for hit in results
+        )
+        if generate:
+            with st.spinner("Generating an answer with Bedrock..."):
+                try:
+                    answer = generate_notes_answer(question, context, method)
                     st.subheader("Answer")
                     st.markdown(answer)
+                except (BotoCoreError, ClientError, OSError, RuntimeError, ValueError) as error:
+                    st.error(f"Answer generation failed. {error}")
 
-                    with st.expander("Retrieved Chunks"):
-                        for item in results:
-                            st.markdown(f"### Source: {item['source']}")
-                            st.write(f"Chunk ID: {item['chunk_id']}")
-                            st.write(f"Similarity Score: {item['score']:.4f}")
-                            st.write(item["content"])
-                            st.divider()
+        with st.expander("Retrieved chunks", expanded=not generate):
+            if method == "Hybrid":
+                st.caption("A dash means the chunk was outside that method’s candidate list.")
+            for rank, hit in enumerate(results, start=1):
+                st.markdown(f"**{rank}. {hit['source']} · Chunk {hit['chunk_id']}**")
+                st.write(f"{score_labels[method]}: {hit['score']:.6f}")
+                if method == "Hybrid":
+                    st.caption(
+                        f"FAISS rank {hit['faiss_rank'] or '—'} · "
+                        f"BM25 rank {hit['bm25_rank'] or '—'}"
+                    )
+                if hit.get("matched_terms"):
+                    st.caption("Matched terms: " + ", ".join(hit["matched_terms"]))
+                st.write(hit["content"])
+                st.divider()
 
-                    with st.expander("Full Context Sent to Bedrock"):
-                        st.code(context)
-
-                except Exception as error:
-                    st.error("Failed to answer using Semantic RAG.")
-                    st.exception(error)
+        with st.expander("Answer context" if generate else "Context preview"):
+            st.code(context)

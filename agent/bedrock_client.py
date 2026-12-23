@@ -1,11 +1,13 @@
 import os
+
 import boto3
 from dotenv import load_dotenv
-from agent.usage_tracker import log_bedrock_usage
+
+from agent.faiss_search import faiss_search, format_faiss_results
 from agent.memory import view_progress
-from agent.retriever import search_notes, format_search_results
-from agent.semantic_search import semantic_search, format_semantic_results
-from agent.faiss_search import (faiss_search,format_faiss_results)
+from agent.retriever import format_search_results, search_notes
+from agent.semantic_search import format_semantic_results, semantic_search
+from agent.usage_tracker import log_bedrock_usage
 
 load_dotenv()
 
@@ -265,7 +267,8 @@ If the answer is not found in the notes, say so clearly.
 
     return output, results, notes
 
-def answer_from_notes_faiss(question):
+
+def generate_notes_answer(question, notes, method):
     region = os.getenv("AWS_REGION", "us-east-1")
     model_id = os.getenv("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0")
 
@@ -273,13 +276,6 @@ def answer_from_notes_faiss(question):
         "bedrock-runtime",
         region_name=region
     )
-
-    results = faiss_search(
-        question,
-        top_k=3
-    )
-
-    notes = format_faiss_results(results)
 
     prompt = f"""
 Answer the question using only the provided notes.
@@ -306,10 +302,17 @@ If the answer is not found in the notes, say so clearly.
     output = response["output"]["message"]["content"][0]["text"]
 
     log_bedrock_usage(
-        feature="FAISS RAG Notes Search",
+        feature=f"{method} RAG Notes Search",
         model_id=model_id,
         input_text=prompt,
         output_text=output,
     )
 
-    return output, results, notes
+    return output
+
+
+def answer_from_notes_faiss(question):
+    """Keep the original FAISS API for existing callers."""
+    results = faiss_search(question, top_k=3)
+    notes = format_faiss_results(results)
+    return generate_notes_answer(question, notes, "FAISS"), results, notes
