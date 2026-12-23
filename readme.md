@@ -22,6 +22,19 @@ An AI-powered interview preparation and learning assistant built using:
 - Learning Path Generator
 - Evaluation History
 - Bedrock Usage Dashboard
+- Notes assistant with FAISS, BM25 and hybrid retrieval
+- Retrieval evaluation with offline replay and a separate holdout dataset
+
+## Try retrieval locally
+
+Run these commands from the repository root with Python. Both use the checked-in data and make no AWS calls.
+
+```sh
+python evaluate_retrieval.py --retriever bm25
+python evaluate_retrieval.py --replay
+```
+
+[Compare retrieval methods](evaluation/README.md) · [Interview handbook](https://kbrepository.github.io/kb-ai-devops-study-buddy/interview-handbook/#retrieval)
 
 ---
 
@@ -39,21 +52,22 @@ An AI-powered interview preparation and learning assistant built using:
 
 ## Setup
 
-Clone Repo
+From the repository root in your Python virtual environment, run
 
-Install Dependencies
+```sh
+python -m pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
 
-Configure AWS
-
-Run Streamlit
+Choose **AI Notes Assistant (RAG)** and select **BM25** for local search.
+Configure AWS credentials and region for FAISS, hybrid retrieval or Bedrock answer generation.
 
 ---
 
 ## Roadmap
 
 Future Features:
-- RAG
-- Notes Search
+- RAG answer evaluation
 - PDF Upload
 - Resume-based Question Generation
 - EKS Troubleshooting Coach

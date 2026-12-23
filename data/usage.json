@@ -89,5 +89,26 @@
         "model_id": "amazon.nova-lite-v1:0",
         "estimated_input_tokens": 564,
         "estimated_output_tokens": 446
+    },
+    {
+        "date": "2026-12-23 20:44:20",
+        "feature": "FAISS RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 786,
+        "estimated_output_tokens": 610
+    },
+    {
+        "date": "2026-12-23 20:46:22",
+        "feature": "BM25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 780,
+        "estimated_output_tokens": 638
+    },
+    {
+        "date": "2026-12-23 20:48:33",
+        "feature": "Hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 774,
+        "estimated_output_tokens": 886
     }
 ]

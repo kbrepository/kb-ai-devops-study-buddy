@@ -441,14 +441,15 @@ A good RAG system must expose retrieved context for debugging. When answers are 
 
 ## Milestone 23
 
-RAG V3 – Vector Database
+RAG V3 – Vector search and retrieval evaluation
 
-Potential Technologies:
+- FAISS Flat IP is the exact search baseline. HNSW and IVF are separate scaling experiments.
+- v0.6 established a 12-question evaluation and inspected three ranking failures.
+- The hybrid retrieval experiment adds BM25, reciprocal rank fusion, a Streamlit method selector and six additional questions.
 
-* ChromaDB
-* FAISS
-* OpenSearch
-* Pinecone
+The [evaluation guide](https://github.com/kbrepository/kb-ai-devops-study-buddy/blob/main/evaluation/README.md) separates offline replay results
+from live runs and shows how the candidate pool affects the final top three.
+See the [interactive handbook](interview-handbook/index.html#retrieval) for a worked example.
 
 ---
 
@@ -510,7 +511,7 @@ Planned Topics:
 
 Current Stage:
 
-Phase 5 – RAG V1.1
+Phase 5 – Hybrid retrieval and evaluation
 
 Current Capabilities:
 
@@ -540,6 +541,10 @@ Current Capabilities:
 
 ✓ Keyword Scoring Retrieval
 
+✓ FAISS, BM25 and hybrid retrieval
+
+✓ Retrieval evaluation and offline replay
+
 Next Major Learning Objective:
 
-Semantic Search and Embeddings
+Validate live hybrid results on the separate question set, then evaluate answer correctness and grounding.
