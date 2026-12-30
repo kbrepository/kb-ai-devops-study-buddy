@@ -24,6 +24,8 @@ An AI-powered interview preparation and learning assistant built using:
 - Bedrock Usage Dashboard
 - Notes assistant with FAISS, BM25 and hybrid retrieval
 - Retrieval evaluation with offline replay and a separate holdout dataset
+- RAG generation evaluation with saved answers, evidence, lexical diagnostics and latency
+- Experimental structured LLM judge and offline generation evaluation dashboard
 
 ## Try retrieval locally
 
@@ -35,6 +37,21 @@ python evaluate_retrieval.py --replay
 ```
 
 [Compare retrieval methods](evaluation/README.md) · [Interview handbook](https://kbrepository.github.io/kb-ai-devops-study-buddy/interview-handbook/#retrieval)
+
+## Inspect generation evaluation
+
+Use an existing judged JSON report in the offline viewer; this does not call Bedrock.
+
+```sh
+python summarize_generation.py generation-comparison-judged.json
+streamlit run generation_dashboard.py
+```
+
+Upload your locally saved report in the dashboard. See the
+[generation evaluation report](evaluation/generation-README.md) and
+[recorded benchmark](evaluation/generation_benchmark_v0_8.json) for the measured
+results and limitations. The compact benchmark record is a diagnostic snapshot,
+not a substitute for the complete trace used by the dashboard.
 
 ---
 
@@ -67,7 +84,8 @@ Configure AWS credentials and region for FAISS, hybrid retrieval or Bedrock answ
 ## Roadmap
 
 Future Features:
-- RAG answer evaluation
+- Knowledge base coverage and Markdown-aware chunking
+- RAG reranking and managed knowledge-base comparison
 - PDF Upload
 - Resume-based Question Generation
 - EKS Troubleshooting Coach

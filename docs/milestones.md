@@ -399,7 +399,7 @@ Ranked Results
 
 ---
 
-# Upcoming Milestones
+# Completed RAG Retrieval Milestones
 
 ## Milestone 21
 RAG V2 – Semantic Search using Titan Embeddings
@@ -452,6 +452,37 @@ from live runs and shows how the candidate pool affects the final top three.
 See the [interactive handbook](interview-handbook/index.html#retrieval) for a worked example.
 
 ---
+
+## Milestone 23A
+
+RAG generation evaluation (v0.8)
+
+### Features
+- Nine labeled questions spanning answerable, partially answerable and unanswerable cases.
+- FAISS, BM25 and hybrid comparison using saved answers and exact context.
+- Deterministic evidence/phrase coverage and stage latency.
+- Experimental structured LLM-as-a-Judge, offline summary and Streamlit dashboard.
+
+### Results and key learning
+- All 27 generation cases completed; only 15/27 judge attempts completed.
+- On this small corpus, BM25 recovered 100% of labeled evidence, versus
+  71.43% for FAISS and 85.71% for hybrid.
+- EKS deployment exposed incomplete knowledge even when the expected EKS
+  fundamentals chunk was retrieved.
+- All six unanswerable outputs appropriately abstained during answer review,
+  but the structured judge marked all six as missing abstention.
+- A syntactically valid evaluation does not establish semantic reliability.
+  Freeze the experimental judge and retain the captured baseline.
+
+See the [generation evaluation report](../evaluation/generation-README.md) and
+[handbook chapter](interview-handbook/index.html#generation).
+
+---
+
+# Upcoming Milestones
+
+Proposed next milestone (v0.9): knowledge base coverage, Markdown-aware
+chunking, index versioning and a comparable retrieval/generation evaluation.
 
 ## Milestone 24
 
@@ -511,7 +542,7 @@ Planned Topics:
 
 Current Stage:
 
-Phase 5 – Hybrid retrieval and evaluation
+Phase 5 – Hybrid retrieval and RAG generation evaluation (v0.8)
 
 Current Capabilities:
 
@@ -545,6 +576,12 @@ Current Capabilities:
 
 ✓ Retrieval evaluation and offline replay
 
+✓ Generation evaluation, report summarization and offline dashboard
+
+✓ Experimental LLM judge with documented reliability limitations
+
 Next Major Learning Objective:
 
-Validate live hybrid results on the separate question set, then evaluate answer correctness and grounding.
+Improve knowledge-base coverage (starting with EKS deployment) and
+Markdown-aware chunking; rebuild/version indexes and rerun comparable
+retrieval and generation baselines.

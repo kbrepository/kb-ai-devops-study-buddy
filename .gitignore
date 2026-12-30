@@ -7,3 +7,7 @@ docs/.DS_Store
 # Generated FAISS indexes and metadata
 data/faiss_hnsw_index.bin
 data/faiss_hnsw_metadata.json
+
+# Local generation evaluation traces (keep the compact versioned benchmark)
+/generation-baseline*.json
+/generation-comparison*.json
