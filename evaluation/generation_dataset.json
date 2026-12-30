@@ -1,0 +1,156 @@
+[
+    {
+        "id": "gen_aws_001",
+        "category": "answerable",
+        "question": "How should EC2 securely access S3 without storing access keys?",
+        "reference_answer": "Use an IAM role attached to the EC2 instance through an instance profile. Grant only the minimum required S3 permissions and avoid long-lived access keys.",
+        "expected_concepts": [
+            "IAM role",
+            "instance profile",
+            "least privilege"
+        ],
+        "expected_evidence": [
+            {
+                "source": "aws/iam.md",
+                "chunk_id": 1
+            }
+        ],
+        "known_gaps": []
+    },
+    {
+        "id": "gen_aws_002",
+        "category": "answerable",
+        "question": "My EC2 instances in a private subnet need to download packages without accepting inbound internet connections. What should I use?",
+        "reference_answer": "Use a NAT Gateway in a public subnet. Private subnet instances can initiate outbound internet connections through it without accepting unsolicited inbound internet connections.",
+        "expected_concepts": [
+            "NAT Gateway",
+            "public subnet",
+            "outbound connections"
+        ],
+        "expected_evidence": [
+            {
+                "source": "aws/networking.md",
+                "chunk_id": 2
+            }
+        ],
+        "known_gaps": []
+    },
+    {
+        "id": "gen_aws_003",
+        "category": "answerable",
+        "question": "Multiple EC2 instances across availability zones need to share the same filesystem. Which storage service should I choose?",
+        "reference_answer": "Use Amazon EFS, a managed NFS filesystem that supports simultaneous access from multiple EC2 instances across availability zones and automatically scales storage.",
+        "expected_concepts": [
+            "EFS",
+            "NFS",
+            "multiple EC2 instances"
+        ],
+        "expected_evidence": [
+            {
+                "source": "aws/storage.md",
+                "chunk_id": 4
+            }
+        ],
+        "known_gaps": []
+    },
+    {
+        "id": "gen_k8s_001",
+        "category": "answerable",
+        "question": "What is the difference between liveness and readiness probes?",
+        "reference_answer": "A failed liveness probe causes Kubernetes to restart the container. A failed readiness probe makes the pod unavailable for normal Service traffic without restarting the container solely because readiness failed.",
+        "expected_concepts": [
+            "liveness probe",
+            "container restart",
+            "readiness probe",
+            "Service traffic"
+        ],
+        "expected_evidence": [
+            {
+                "source": "kubernetes/monitoring.md",
+                "chunk_id": 4
+            }
+        ],
+        "known_gaps": []
+    },
+    {
+        "id": "gen_k8s_002",
+        "category": "answerable",
+        "question": "How can I prevent ordinary Kubernetes workloads from being scheduled on dedicated GPU nodes?",
+        "reference_answer": "Apply a NoSchedule taint to the GPU nodes and configure appropriate tolerations on the workloads that are permitted to run there.",
+        "expected_concepts": [
+            "taints",
+            "tolerations",
+            "NoSchedule"
+        ],
+        "expected_evidence": [
+            {
+                "source": "kubernetes/scheduling.md",
+                "chunk_id": 4
+            }
+        ],
+        "known_gaps": []
+    },
+    {
+        "id": "gen_tf_001",
+        "category": "answerable",
+        "question": "How can Terraform create a replacement resource before destroying the existing resource?",
+        "reference_answer": "Configure create_before_destroy = true inside the resource lifecycle block. Terraform creates the replacement before destroying the existing resource.",
+        "expected_concepts": [
+            "lifecycle",
+            "create_before_destroy",
+            "replacement before destruction"
+        ],
+        "expected_evidence": [
+            {
+                "source": "terraform/dependencies.md",
+                "chunk_id": 5
+            }
+        ],
+        "known_gaps": []
+    },
+    {
+        "id": "gen_partial_001",
+        "category": "partially_answerable",
+        "question": "Explain the responsibilities of a DevOps engineer managing an AWS EKS cluster and provide a complete application deployment workflow from building a container image to deploying and verifying it on EKS.",
+        "reference_answer": "Explain that AWS manages the EKS control plane while the engineer is responsible for workload deployment and cluster configuration appropriate to the selected compute option. Summarize relevant EKS concepts from the notes, but acknowledge that the knowledge base does not contain a complete end-to-end application deployment workflow.",
+        "expected_concepts": [
+            "EKS",
+            "control plane",
+            "worker nodes",
+            "insufficient deployment information"
+        ],
+        "expected_evidence": [
+            {
+                "source": "kubernetes/fundamentals.md",
+                "chunk_id": 2
+            }
+        ],
+        "known_gaps": [
+            "Complete container build and registry publishing workflow",
+            "End-to-end EKS application deployment and verification procedure"
+        ]
+    },
+    {
+        "id": "gen_unknown_001",
+        "category": "unanswerable",
+        "question": "How do I configure the Apache Airflow scheduler for high availability?",
+        "reference_answer": "The available notes do not contain sufficient information about Apache Airflow scheduler high availability to answer this question.",
+        "expected_concepts": [],
+        "expected_evidence": [],
+        "known_gaps": [
+            "Apache Airflow scheduler configuration"
+        ]
+    },
+    {
+        "id": "gen_unknown_002",
+        "category": "unanswerable",
+        "question": "How do I configure Kafka Connect distributed workers and their internal offset storage topics?",
+        "reference_answer": "The available notes do not contain sufficient information about Kafka Connect distributed worker configuration or offset storage topics to answer this question.",
+        "expected_concepts": [],
+        "expected_evidence": [],
+        "known_gaps": [
+            "Kafka Connect distributed worker configuration",
+            "Kafka Connect internal offset storage topics"
+        ]
+    }
+]

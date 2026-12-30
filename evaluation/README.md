@@ -744,26 +744,21 @@ rather than assumptions about algorithm complexity.
 
 ---
 
-## 17. Next Milestone — RAG Generation Evaluation (v0.8)
+## 17. RAG Generation Evaluation (v0.8)
 
-The next milestone will evaluate what happens after retrieval.
+The next stage has been implemented and evaluated on the unchanged 125-chunk
+knowledge base. The benchmark generated 27 answers across 9 questions and
+three retrieval methods. It includes evidence coverage, lexical concept
+coverage, latency, insufficient-knowledge cases and an experimental LLM judge.
 
-Planned evaluation areas:
+Only 15/27 judge attempts completed, and the structured judge misclassified
+all six observed appropriate abstentions. These results are useful for
+debugging, not for certifying answer correctness or ranking retrievers.
 
-- Answer correctness
-- Answer relevance
-- Faithfulness to retrieved context
-- Answer completeness
-- Hallucination detection
-- Handling insufficient knowledge
-- LLM-as-a-Judge
-- End-to-end RAG latency
-
-The existing knowledge base will initially remain unchanged to
-establish a generation evaluation baseline.
-
-Future knowledge base and chunking improvements will be measured
-against that baseline.
+See the [generation evaluation report](generation-README.md) for the measured
+results, reproducible commands, dashboard and limitations. The next proposed
+milestone improves corpus coverage and chunk boundaries, with v0.8 retained
+as the baseline.
 
 ---
 
