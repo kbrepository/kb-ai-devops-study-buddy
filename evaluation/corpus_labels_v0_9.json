@@ -1,0 +1,33 @@
+{
+  "retrieval_dataset.json": {
+    "aws_001": "Attach an instance profile to the EC2 instance",
+    "aws_002": "Attach an instance profile to the EC2 instance",
+    "k8s_001": "Kubernetes removes the pod from Service endpoints",
+    "tf_001": "maps real-world resources to your configuration",
+    "tf_002": "State locking prevents multiple users",
+    "tf_003": "State drift occurs when infrastructure is modified outside of Terraform",
+    "aws_003": "Allows instances in private subnets to initiate outbound connections",
+    "aws_004": "EFS is a managed NFS file system",
+    "k8s_002": "exceeding memory limit causes OOMKilled",
+    "k8s_003": "Dedicate nodes for specific workloads (GPU nodes",
+    "tf_004": "Terraform automatically infers dependencies",
+    "tf_005": "creates a replacement resource before destroying the old one"
+  },
+  "retrieval_holdout.json": {
+    "holdout_aws_001": "Topics fan out messages to multiple subscribers simultaneously",
+    "holdout_aws_002": "Records all API calls made to AWS services",
+    "holdout_k8s_001": "Ensures a copy of a pod runs on every (or selected) node",
+    "holdout_k8s_002": "Grants a ClusterRole to a user or ServiceAccount cluster-wide",
+    "holdout_tf_001": "terraform workspace select prod",
+    "holdout_tf_002": "downloads provider plugins, sets up the backend"
+  },
+  "generation_dataset.json": {
+    "gen_aws_001": "Attach an instance profile to the EC2 instance",
+    "gen_aws_002": "Allows instances in private subnets to initiate outbound connections",
+    "gen_aws_003": "EFS is a managed NFS file system",
+    "gen_k8s_001": "Kubernetes removes the pod from Service endpoints",
+    "gen_k8s_002": "Dedicate nodes for specific workloads (GPU nodes",
+    "gen_tf_001": "creates a replacement resource before destroying the old one",
+    "gen_partial_001": "Amazon EKS (Elastic Kubernetes Service) is AWS's managed Kubernetes service."
+  }
+}

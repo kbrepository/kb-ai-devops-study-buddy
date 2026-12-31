@@ -479,10 +479,43 @@ See the [generation evaluation report](../evaluation/generation-README.md) and
 
 ---
 
+## Milestone 23B
+Knowledge base coverage and Markdown-aware chunking (v0.9)
+
+### Features
+- Preserve original 125-chunk baseline; build separate Markdown-only (96) and
+  Markdown-plus-EKS (104) corpora.
+- Add EKS deployment workflow, preserve header paths and fenced code,
+  remap evidence labels, and validate versioned artifacts with manifest hashes.
+- Opt in to a corpus in the Streamlit assistant and evaluation commands.
+
+### Results and key learning
+- Offline BM25 metrics remained unchanged on the original 12 and six holdout
+  questions; all four new EKS diagnostic questions ranked their target first.
+- On the expanded six-question live holdout, all three retrievers reached
+  100% Hit@3; FAISS and hybrid reached 66.67% Hit@1 (both below the original
+  live holdout), BM25 retained 100% Hit@1.
+- All six reviewed unknown-topic answers appropriately abstained.
+- The visible troubleshooting UI comparison showed grounded commands from
+  the new EKS guide instead of the previous generic guidance.
+- Original 12-question live Hit@3 rose from 91.67% to 100% for hybrid
+  (Hit@1 75% to 91.67%); FAISS Hit@3 rose from 83.33% to 91.67%.
+  BM25 retained its original metrics. All three got 4/4 new EKS targets first.
+- The EKS workflow answer is now supported at overview level, but all three
+  generated a malformed Docker build command. BM25/hybrid omitted explicit
+  AWS control-plane responsibility and added details beyond the top-three
+  context. A single evidence label is not complete workflow coverage.
+
+See [v0.9 experiment and results](../evaluation/corpus-README.md) and
+[handbook](interview-handbook/index.html#corpus).
+
+---
+
 # Upcoming Milestones
 
-Proposed next milestone (v0.9): knowledge base coverage, Markdown-aware
-chunking, index versioning and a comparable retrieval/generation evaluation.
+Proposed next milestone (v0.10): RAG candidate reranking. Compare the existing
+ranker with a reranker on the versioned corpus and report top-one/top-three
+recovery, added latency, and grounded answer examples.
 
 ## Milestone 24
 
@@ -542,7 +575,7 @@ Planned Topics:
 
 Current Stage:
 
-Phase 5 – Hybrid retrieval and RAG generation evaluation (v0.8)
+Phase 5 – Versioned knowledge base and Markdown-aware chunking (v0.9 implementation and recorded live validation)
 
 Current Capabilities:
 
@@ -580,8 +613,11 @@ Current Capabilities:
 
 ✓ Experimental LLM judge with documented reliability limitations
 
+✓ Versioned knowledge corpora, passage-label remapping and Markdown-aware chunking
+
+✓ EKS deployment context, live retrieval comparisons and reviewed generation regression
+
 Next Major Learning Objective:
 
-Improve knowledge-base coverage (starting with EKS deployment) and
-Markdown-aware chunking; rebuild/version indexes and rerun comparable
-retrieval and generation baselines.
+Compare candidate reranking against existing FAISS, BM25 and RRF results;
+evaluate quality and latency without tuning on just two failure examples.

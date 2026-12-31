@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from statistics import mean
 
+from agent import corpus
 from agent.bm25_search import BM25Index
 from agent.faiss_store import load_faiss_index, load_faiss_metadata
 from agent.hybrid_search import CANDIDATE_K, RRF_K, reciprocal_rank_fusion
@@ -60,7 +61,7 @@ def metrics(ranks):
 
 def evaluate_retrieval(
     retriever="faiss",
-    dataset_path=DATASET_PATH,
+    dataset_path=None,
     *,
     replay=False,
     candidates=None,
@@ -77,6 +78,9 @@ def evaluate_retrieval(
     if replay and retriever == "bm25":
         raise ValueError("BM25 is already offline. Omit --replay.")
 
+    if replay and corpus.active_corpus() != corpus.BASELINE:
+        raise ValueError("Historical replay is only valid for the v0.8 baseline metadata.")
+    dataset_path = corpus.resolve_dataset("retrieval_dataset.json", dataset_path)
     dataset = load_dataset(dataset_path)
     metadata = load_faiss_metadata()
     validate_dataset(dataset, metadata)
@@ -148,6 +152,7 @@ def evaluate_retrieval(
             None if replay else mean(r["seconds"] for r in observations)
         )
     return {
+        **corpus.corpus_info(),
         "dataset": str(dataset_path),
         "questions": len(rows),
         "chunks": len(metadata),
@@ -162,6 +167,7 @@ def evaluate_retrieval(
 def print_report(report):
     if report["replay"]:
         print("OFFLINE REPLAY | v0.6 FAISS rankings | latency unavailable")
+    print(f"Corpus: {report['corpus']}")
     print(f"Chunks: {report['chunks']} | Candidates per method: {report['candidates']}")
     if "hybrid" in report["summary"]:
         print(f"RRF constant: {report['rrf_k']} | Final context: {TOP_K}")
@@ -199,7 +205,7 @@ def main():
     parser.add_argument(
         "--retriever", choices=(*METHODS, "all"), help="Default: faiss, or all when using --replay"
     )
-    parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
+    parser.add_argument("--dataset", type=Path, help="Logical dataset name; candidate mode resolves its versioned labels.")
     parser.add_argument(
         "--replay", action="store_true", help="Use recorded v0.6 FAISS rankings without AWS calls"
     )

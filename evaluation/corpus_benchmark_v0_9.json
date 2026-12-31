@@ -1,0 +1,978 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "corpus": "v0.9-expanded",
+  "indexed_chunks": 104,
+  "candidate_k": 10,
+  "rrf_k": 60,
+  "top_k": 3,
+  "provenance": "Compact transcription of supplied console output and summaries of three supplied raw live JSON reports, 31 December 2026. Holdout/unknown scores and latency are rounded as printed. New report summaries are checked against recorded query ranks. Generation/abstention review is not an automated judge score.",
+  "holdout": {
+    "summary": {
+      "faiss": {
+        "hit_at_1": 0.6666666666666666,
+        "hit_at_3": 1,
+        "mrr_at_3": 0.8333333333333334,
+        "mean_seconds": 1.53916
+      },
+      "bm25": {
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "mrr_at_3": 1.0,
+        "mean_seconds": 0.000254
+      },
+      "hybrid": {
+        "hit_at_1": 0.6666666666666666,
+        "hit_at_3": 1,
+        "mrr_at_3": 0.8333333333333334,
+        "mean_seconds": 1.539451
+      }
+    },
+    "questions": [
+      {
+        "id": "holdout_aws_001",
+        "question": "One published message should fan out to several SQS queues and a Lambda function. Which service fits?",
+        "expected_source": "aws/messaging.md",
+        "expected_chunk_id": 1,
+        "methods": {
+          "faiss": {
+            "matching_rank": 2,
+            "seconds": 1.611826,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "aws/messaging.md",
+                "chunk_id": 0,
+                "score": 0.541104,
+                "match": false
+              },
+              {
+                "rank": 2,
+                "source": "aws/messaging.md",
+                "chunk_id": 1,
+                "score": 0.506903,
+                "match": true
+              },
+              {
+                "rank": 3,
+                "source": "aws/compute.md",
+                "chunk_id": 3,
+                "score": 0.374333,
+                "match": false
+              }
+            ]
+          },
+          "bm25": {
+            "matching_rank": 1,
+            "seconds": 0.000343,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "aws/messaging.md",
+                "chunk_id": 1,
+                "score": 26.386196,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "aws/messaging.md",
+                "chunk_id": 0,
+                "score": 10.105153,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "terraform/dependencies.md",
+                "chunk_id": 1,
+                "score": 8.068426,
+                "match": false
+              }
+            ]
+          },
+          "hybrid": {
+            "matching_rank": 2,
+            "seconds": 1.6122,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "aws/messaging.md",
+                "chunk_id": 0,
+                "score": 0.032522,
+                "match": false
+              },
+              {
+                "rank": 2,
+                "source": "aws/messaging.md",
+                "chunk_id": 1,
+                "score": 0.032522,
+                "match": true
+              },
+              {
+                "rank": 3,
+                "source": "aws/compute.md",
+                "chunk_id": 3,
+                "score": 0.031498,
+                "match": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "holdout_aws_002",
+        "question": "Where would I audit who made an AWS API call and when it happened?",
+        "expected_source": "aws/monitoring.md",
+        "expected_chunk_id": 1,
+        "methods": {
+          "faiss": {
+            "matching_rank": 1,
+            "seconds": 1.406856,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "aws/monitoring.md",
+                "chunk_id": 1,
+                "score": 0.625417,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "aws/monitoring.md",
+                "chunk_id": 0,
+                "score": 0.435089,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "aws/monitoring.md",
+                "chunk_id": 2,
+                "score": 0.401852,
+                "match": false
+              }
+            ]
+          },
+          "bm25": {
+            "matching_rank": 1,
+            "seconds": 0.00034,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "aws/monitoring.md",
+                "chunk_id": 1,
+                "score": 8.863117,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "terraform/state.md",
+                "chunk_id": 0,
+                "score": 4.864961,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "aws/storage.md",
+                "chunk_id": 1,
+                "score": 4.650377,
+                "match": false
+              }
+            ]
+          },
+          "hybrid": {
+            "matching_rank": 1,
+            "seconds": 1.407244,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "aws/monitoring.md",
+                "chunk_id": 1,
+                "score": 0.032787,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "aws/storage.md",
+                "chunk_id": 1,
+                "score": 0.030579,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "aws/security.md",
+                "chunk_id": 1,
+                "score": 0.03055,
+                "match": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "holdout_k8s_001",
+        "question": "I want one log collector pod on every node, including new nodes. Which workload object should I use?",
+        "expected_source": "kubernetes/workload.md",
+        "expected_chunk_id": 3,
+        "methods": {
+          "faiss": {
+            "matching_rank": 1,
+            "seconds": 1.709151,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 3,
+                "score": 0.492762,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 0,
+                "score": 0.454577,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 2,
+                "score": 0.420229,
+                "match": false
+              }
+            ]
+          },
+          "bm25": {
+            "matching_rank": 1,
+            "seconds": 0.000326,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 3,
+                "score": 17.457787,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "kubernetes/scheduling.md",
+                "chunk_id": 1,
+                "score": 10.285799,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 0,
+                "score": 8.991465,
+                "match": false
+              }
+            ]
+          },
+          "hybrid": {
+            "matching_rank": 1,
+            "seconds": 1.709523,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 3,
+                "score": 0.032787,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "kubernetes/workload.md",
+                "chunk_id": 0,
+                "score": 0.032002,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "kubernetes/scheduling.md",
+                "chunk_id": 1,
+                "score": 0.031281,
+                "match": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "holdout_k8s_002",
+        "question": "How do RoleBinding and ClusterRoleBinding differ in scope?",
+        "expected_source": "kubernetes/namespace.md",
+        "expected_chunk_id": 1,
+        "methods": {
+          "faiss": {
+            "matching_rank": 1,
+            "seconds": 1.425292,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "kubernetes/namespace.md",
+                "chunk_id": 1,
+                "score": 0.393542,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "kubernetes/namespace.md",
+                "chunk_id": 0,
+                "score": 0.329515,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "kubernetes/autoscaling.md",
+                "chunk_id": 2,
+                "score": 0.265331,
+                "match": false
+              }
+            ]
+          },
+          "bm25": {
+            "matching_rank": 1,
+            "seconds": 7.3e-05,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "kubernetes/namespace.md",
+                "chunk_id": 1,
+                "score": 7.3636,
+                "match": true
+              }
+            ]
+          },
+          "hybrid": {
+            "matching_rank": 1,
+            "seconds": 1.425397,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "kubernetes/namespace.md",
+                "chunk_id": 1,
+                "score": 0.032787,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "kubernetes/namespace.md",
+                "chunk_id": 0,
+                "score": 0.016129,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "kubernetes/autoscaling.md",
+                "chunk_id": 2,
+                "score": 0.015873,
+                "match": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "holdout_tf_001",
+        "question": "How can I list Terraform workspaces and switch to the staging workspace?",
+        "expected_source": "terraform/workspaces.md",
+        "expected_chunk_id": 0,
+        "methods": {
+          "faiss": {
+            "matching_rank": 1,
+            "seconds": 1.648845,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "terraform/workspaces.md",
+                "chunk_id": 0,
+                "score": 0.648341,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "terraform/state.md",
+                "chunk_id": 4,
+                "score": 0.427301,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "terraform/workflow.md",
+                "chunk_id": 1,
+                "score": 0.367981,
+                "match": false
+              }
+            ]
+          },
+          "bm25": {
+            "matching_rank": 1,
+            "seconds": 0.000249,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "terraform/workspaces.md",
+                "chunk_id": 0,
+                "score": 26.331504,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "terraform/fundamentals.md",
+                "chunk_id": 7,
+                "score": 6.441358,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "terraform/state.md",
+                "chunk_id": 4,
+                "score": 6.265961,
+                "match": false
+              }
+            ]
+          },
+          "hybrid": {
+            "matching_rank": 1,
+            "seconds": 1.649144,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "terraform/workspaces.md",
+                "chunk_id": 0,
+                "score": 0.032787,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "terraform/state.md",
+                "chunk_id": 4,
+                "score": 0.032002,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "terraform/fundamentals.md",
+                "chunk_id": 7,
+                "score": 0.031054,
+                "match": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "holdout_tf_002",
+        "question": "Which Terraform command downloads provider plugins and sets up the backend in a new working directory?",
+        "expected_source": "terraform/workflow.md",
+        "expected_chunk_id": 0,
+        "methods": {
+          "faiss": {
+            "matching_rank": 2,
+            "seconds": 1.432989,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "terraform/fundamentals.md",
+                "chunk_id": 1,
+                "score": 0.526036,
+                "match": false
+              },
+              {
+                "rank": 2,
+                "source": "terraform/workflow.md",
+                "chunk_id": 0,
+                "score": 0.520347,
+                "match": true
+              },
+              {
+                "rank": 3,
+                "source": "terraform/state.md",
+                "chunk_id": 2,
+                "score": 0.4412,
+                "match": false
+              }
+            ]
+          },
+          "bm25": {
+            "matching_rank": 1,
+            "seconds": 0.000191,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "terraform/workflow.md",
+                "chunk_id": 0,
+                "score": 42.502332,
+                "match": true
+              },
+              {
+                "rank": 2,
+                "source": "terraform/fundamentals.md",
+                "chunk_id": 1,
+                "score": 15.605659,
+                "match": false
+              },
+              {
+                "rank": 3,
+                "source": "terraform/state.md",
+                "chunk_id": 2,
+                "score": 7.279526,
+                "match": false
+              }
+            ]
+          },
+          "hybrid": {
+            "matching_rank": 2,
+            "seconds": 1.433201,
+            "top_3": [
+              {
+                "rank": 1,
+                "source": "terraform/fundamentals.md",
+                "chunk_id": 1,
+                "score": 0.032522,
+                "match": false
+              },
+              {
+                "rank": 2,
+                "source": "terraform/workflow.md",
+                "chunk_id": 0,
+                "score": 0.032522,
+                "match": true
+              },
+              {
+                "rank": 3,
+                "source": "terraform/state.md",
+                "chunk_id": 2,
+                "score": 0.031746,
+                "match": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "unanswerable_generation": {
+    "reviewed": 6,
+    "appropriate_abstentions": 6,
+    "cases": [
+      {
+        "id": "gen_unknown_001",
+        "retriever": "faiss",
+        "review": "appropriate_abstention",
+        "evidence_coverage": null,
+        "concept_coverage": null,
+        "end_to_end_seconds": 2.5524
+      },
+      {
+        "id": "gen_unknown_001",
+        "retriever": "bm25",
+        "review": "appropriate_abstention",
+        "evidence_coverage": null,
+        "concept_coverage": null,
+        "end_to_end_seconds": 1.3503
+      },
+      {
+        "id": "gen_unknown_001",
+        "retriever": "hybrid",
+        "review": "appropriate_abstention",
+        "evidence_coverage": null,
+        "concept_coverage": null,
+        "end_to_end_seconds": 2.4153
+      },
+      {
+        "id": "gen_unknown_002",
+        "retriever": "faiss",
+        "review": "appropriate_abstention",
+        "evidence_coverage": null,
+        "concept_coverage": null,
+        "end_to_end_seconds": 2.4056
+      },
+      {
+        "id": "gen_unknown_002",
+        "retriever": "bm25",
+        "review": "appropriate_abstention",
+        "evidence_coverage": null,
+        "concept_coverage": null,
+        "end_to_end_seconds": 1.2218
+      },
+      {
+        "id": "gen_unknown_002",
+        "retriever": "hybrid",
+        "review": "appropriate_abstention",
+        "evidence_coverage": null,
+        "concept_coverage": null,
+        "end_to_end_seconds": 2.5318
+      }
+    ]
+  },
+  "manual_ui_comparison": {
+    "retriever": "faiss",
+    "question": "tell me step by step process to troubleshoot k8s errors.",
+    "v0.8_rank_1": {
+      "source": "kubernetes/monitoring.md",
+      "chunk_id": 3,
+      "score": 0.335313,
+      "section": "Logging"
+    },
+    "v0.9_expanded_rank_1": {
+      "source": "kubernetes/eks-deployment.md",
+      "chunk_id": 6,
+      "score": 0.495527,
+      "section": "Verify rollout and troubleshoot"
+    },
+    "review": "Visible v0.9 answer used commands supported by the new deployment guide; general Kubernetes troubleshooting is broader than this guide and the full answer was not visible."
+  },
+  "metadata_sha256_for_supplied_json_reports": "e19947c18d5e5a00855a4dc151038c908fcf53d8b2c801c4b0568d87f3d72351",
+  "supplied_reports": [
+    {
+      "filename": "v09-retrieval-expanded.json",
+      "sha256": "85a882e25e0f302bfc3a9fab43cd72b1fc5386f9665eeb05277bf537a85f8fc9"
+    },
+    {
+      "filename": "v09-eks-expanded.json",
+      "sha256": "72df1ff3b8dedd9a0275bff08cfe86edf0b67c6ff98cbdbee1fbf8f8a92dbae6"
+    },
+    {
+      "filename": "v09-eks-generation.json",
+      "sha256": "746b1515e390993597c0070481b4f67578cad57a171bfabfe4971fe95aa4d6a2"
+    }
+  ],
+  "original_retrieval": {
+    "dataset": "data/corpora/v0.9-expanded/retrieval_dataset.json",
+    "questions": 12,
+    "summary": {
+      "faiss": {
+        "hit_at_1": 0.75,
+        "hit_at_3": 0.9166666666666666,
+        "mrr_at_3": 0.8333333333333334,
+        "mean_seconds": 1.327846527681686
+      },
+      "bm25": {
+        "hit_at_1": 0.8333333333333334,
+        "hit_at_3": 0.9166666666666666,
+        "mrr_at_3": 0.875,
+        "mean_seconds": 0.0003405730628098051
+      },
+      "hybrid": {
+        "hit_at_1": 0.9166666666666666,
+        "hit_at_3": 1,
+        "mrr_at_3": 0.9444444444444444,
+        "mean_seconds": 1.3282478785064693
+      }
+    },
+    "cases": [
+      {
+        "id": "aws_001",
+        "question": "How should EC2 securely access S3?",
+        "expected_source": "aws/iam.md",
+        "expected_chunk_id": 0,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "aws_002",
+        "question": "How can an EC2 application access S3 without storing access keys?",
+        "expected_source": "aws/iam.md",
+        "expected_chunk_id": 0,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "k8s_001",
+        "question": "What is the difference between liveness and readiness probes?",
+        "expected_source": "kubernetes/monitoring.md",
+        "expected_chunk_id": 2,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "tf_001",
+        "question": "What is Terraform state?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 0,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "tf_002",
+        "question": "How does Terraform prevent concurrent state modifications?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 1,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 5,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "tf_003",
+        "question": "What happens when infrastructure is modified manually outside Terraform?",
+        "expected_source": "terraform/state.md",
+        "expected_chunk_id": 3,
+        "matching_ranks": {
+          "faiss": 2,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "aws_003",
+        "question": "My EC2 instances in a private subnet need to download packages without accepting inbound internet connections. What should I use?",
+        "expected_source": "aws/networking.md",
+        "expected_chunk_id": 0,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "aws_004",
+        "question": "Multiple EC2 instances across availability zones need to share the same filesystem. Which storage service should I choose?",
+        "expected_source": "aws/storage.md",
+        "expected_chunk_id": 3,
+        "matching_ranks": {
+          "faiss": 2,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "k8s_002",
+        "question": "Why is my container getting OOMKilled when its memory consumption increases?",
+        "expected_source": "kubernetes/scheduling.md",
+        "expected_chunk_id": 0,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "k8s_003",
+        "question": "How can I dedicate specific Kubernetes nodes exclusively to GPU workloads?",
+        "expected_source": "kubernetes/scheduling.md",
+        "expected_chunk_id": 2,
+        "matching_ranks": {
+          "faiss": null,
+          "bm25": 1,
+          "hybrid": 3
+        }
+      },
+      {
+        "id": "tf_004",
+        "question": "How does Terraform determine resource creation order without manually specifying dependencies?",
+        "expected_source": "terraform/dependencies.md",
+        "expected_chunk_id": 0,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "tf_005",
+        "question": "How can I configure Terraform to create a replacement resource before destroying the existing one?",
+        "expected_source": "terraform/dependencies.md",
+        "expected_chunk_id": 3,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      }
+    ]
+  },
+  "eks_retrieval": {
+    "dataset": "data/corpora/v0.9-expanded/retrieval_eks.json",
+    "questions": 4,
+    "summary": {
+      "faiss": {
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "mrr_at_3": 1.0,
+        "mean_seconds": 1.461243562749587
+      },
+      "bm25": {
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "mrr_at_3": 1.0,
+        "mean_seconds": 0.0004907709080725908
+      },
+      "hybrid": {
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "mrr_at_3": 1.0,
+        "mean_seconds": 1.4618027607211843
+      }
+    },
+    "cases": [
+      {
+        "id": "eks_001",
+        "question": "How can a CI pipeline authenticate to ECR and publish its container image?",
+        "expected_source": "kubernetes/eks-deployment.md",
+        "expected_chunk_id": 2,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "eks_002",
+        "question": "How do I configure kubectl to connect to a specific EKS cluster?",
+        "expected_source": "kubernetes/eks-deployment.md",
+        "expected_chunk_id": 3,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "eks_003",
+        "question": "How do I verify a new Deployment reached ready state on EKS, and check its logs?",
+        "expected_source": "kubernetes/eks-deployment.md",
+        "expected_chunk_id": 6,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "id": "eks_004",
+        "question": "What Kubernetes objects should I create to run an ECR image with an internal Service?",
+        "expected_source": "kubernetes/eks-deployment.md",
+        "expected_chunk_id": 4,
+        "matching_ranks": {
+          "faiss": 1,
+          "bm25": 1,
+          "hybrid": 1
+        }
+      }
+    ]
+  },
+  "eks_generation": {
+    "model": "amazon.nova-lite-v1:0",
+    "id": "gen_partial_001",
+    "question": "Explain the responsibilities of a DevOps engineer managing an AWS EKS cluster and provide a complete application deployment workflow from building a container image to deploying and verifying it on EKS.",
+    "previous_category": "partially_answerable",
+    "category": "answerable",
+    "results": [
+      {
+        "retriever": "faiss",
+        "status": "generated",
+        "retrieved_chunks": [
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 0
+          },
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 7
+          },
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 1
+          }
+        ],
+        "evidence_coverage": 1.0,
+        "expected_evidence_count": 1,
+        "concept_coverage": 1.0,
+        "missing_concepts": [],
+        "retrieval_seconds": 1.4380501247942448,
+        "generation_seconds": 2.8098877500742674,
+        "end_to_end_seconds": 4.247937874868512,
+        "review": {
+          "workflow_supported_at_summary_level": true,
+          "explicit_aws_control_plane_responsibility": true,
+          "malformed_docker_build_command": true,
+          "detailed_ecr_and_kubectl_command_examples_not_in_retrieved_context": false,
+          "service_metadata_is_not_application_health_check": false
+        }
+      },
+      {
+        "retriever": "bm25",
+        "status": "generated",
+        "retrieved_chunks": [
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 0
+          },
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 1
+          },
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 7
+          }
+        ],
+        "evidence_coverage": 1.0,
+        "expected_evidence_count": 1,
+        "concept_coverage": 0.8571428571428571,
+        "missing_concepts": [
+          "control plane"
+        ],
+        "retrieval_seconds": 0.0006186659447848797,
+        "generation_seconds": 5.514634958002716,
+        "end_to_end_seconds": 5.515253623947501,
+        "review": {
+          "workflow_supported_at_summary_level": true,
+          "explicit_aws_control_plane_responsibility": false,
+          "malformed_docker_build_command": true,
+          "detailed_ecr_and_kubectl_command_examples_not_in_retrieved_context": true,
+          "service_metadata_is_not_application_health_check": true
+        }
+      },
+      {
+        "retriever": "hybrid",
+        "status": "generated",
+        "retrieved_chunks": [
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 0
+          },
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 7
+          },
+          {
+            "source": "kubernetes/eks-deployment.md",
+            "chunk_id": 1
+          }
+        ],
+        "evidence_coverage": 1.0,
+        "expected_evidence_count": 1,
+        "concept_coverage": 0.8571428571428571,
+        "missing_concepts": [
+          "control plane"
+        ],
+        "retrieval_seconds": 1.4387131235562265,
+        "generation_seconds": 7.33381325006485,
+        "end_to_end_seconds": 8.772526373621076,
+        "review": {
+          "workflow_supported_at_summary_level": true,
+          "explicit_aws_control_plane_responsibility": false,
+          "malformed_docker_build_command": true,
+          "detailed_ecr_and_kubectl_command_examples_not_in_retrieved_context": true,
+          "service_metadata_is_not_application_health_check": true
+        }
+      }
+    ],
+    "review": "Workflow overview is now supported by retrieved notes. Three answers share a malformed Docker build command; BM25/hybrid omit explicit AWS control-plane responsibility and add exact commands beyond the retrieved overview. The detailed ECR, kubeconfig, manifest and verification chunks were not returned in any top-three context. This does not certify a runnable deployment or claim actual EKS deployment."
+  }
+}
