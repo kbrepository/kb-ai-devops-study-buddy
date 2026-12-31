@@ -26,6 +26,7 @@ An AI-powered interview preparation and learning assistant built using:
 - Retrieval evaluation with offline replay and a separate holdout dataset
 - RAG generation evaluation with saved answers, evidence, lexical diagnostics and latency
 - Experimental structured LLM judge and offline generation evaluation dashboard
+- Versioned knowledge corpora, Markdown-aware chunking and EKS deployment knowledge
 
 ## Try retrieval locally
 
@@ -81,11 +82,25 @@ Configure AWS credentials and region for FAISS, hybrid retrieval or Bedrock answ
 
 ---
 
+## v0.9 — knowledge coverage and Markdown-aware chunking
+
+The original v0.8 index is preserved. Prepare versioned candidates and use
+BM25 locally before building an optional Bedrock-powered FAISS index:
+
+```sh
+python build_corpus.py --variant v0.9-expanded
+RAG_CORPUS=v0.9-expanded python evaluate_retrieval.py --retriever bm25
+```
+
+See [the v0.9 experiment guide](evaluation/corpus-README.md) for the chunking-only
+control, measured offline and live retrieval results, EKS generation review,
+insufficient-knowledge regression and rollback.
+
 ## Roadmap
 
 Future Features:
-- Knowledge base coverage and Markdown-aware chunking
-- RAG reranking and managed knowledge-base comparison
+- RAG candidate reranking
+- Managed knowledge-base comparison
 - PDF Upload
 - Resume-based Question Generation
 - EKS Troubleshooting Coach

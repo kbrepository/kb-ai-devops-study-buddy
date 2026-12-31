@@ -4,6 +4,7 @@ import os
 
 from botocore.config import Config
 from dotenv import load_dotenv
+from agent.corpus import EMBEDDING_MODEL
 
 
 load_dotenv()
@@ -27,7 +28,7 @@ def get_embedding(text):
     )
 
     response = client.invoke_model(
-        modelId="amazon.titan-embed-text-v2:0",
+        modelId=EMBEDDING_MODEL,
         body=json.dumps({
             "inputText": text
         }),

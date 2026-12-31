@@ -7,6 +7,7 @@ from agent.bedrock_client import (
     generate_ai_study_plan,
     generate_notes_answer,
 )
+from agent.corpus import active_corpus
 from agent.bm25_search import BM25Index
 from agent.evaluation_history import get_evaluation_history, save_ai_evaluation
 from agent.evaluator import evaluate_answer
@@ -258,6 +259,11 @@ elif menu == "AI Study Plan":
 
 elif menu == "AI Notes Assistant (RAG)":
     st.header("AI Notes Assistant")
+    try:
+        st.caption(f"Knowledge corpus: {active_corpus()}")
+    except ValueError as error:
+        st.error(str(error))
+        st.stop()
     score_labels = {"FAISS": "Cosine similarity", "BM25": "BM25 score", "Hybrid": "RRF score"}
     method = st.radio("Retrieval method", list(score_labels), horizontal=True)
     if method == "Hybrid":
