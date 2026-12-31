@@ -110,5 +110,817 @@
         "model_id": "amazon.nova-lite-v1:0",
         "estimated_input_tokens": 774,
         "estimated_output_tokens": 886
+    },
+    {
+        "date": "2026-12-30 11:34:55",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 118
+    },
+    {
+        "date": "2026-12-30 11:46:18",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 700,
+        "estimated_output_tokens": 832
+    },
+    {
+        "date": "2026-12-30 11:46:58",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 344,
+        "estimated_output_tokens": 106
+    },
+    {
+        "date": "2026-12-30 14:12:06",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 168
+    },
+    {
+        "date": "2026-12-30 14:12:12",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 700,
+        "estimated_output_tokens": 980
+    },
+    {
+        "date": "2026-12-30 14:12:15",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 344,
+        "estimated_output_tokens": 50
+    },
+    {
+        "date": "2026-12-30 14:21:06",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1044,
+        "estimated_output_tokens": 142
+    },
+    {
+        "date": "2026-12-30 14:21:07",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 2038,
+        "estimated_output_tokens": 186
+    },
+    {
+        "date": "2026-12-30 14:21:08",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 734,
+        "estimated_output_tokens": 160
+    },
+    {
+        "date": "2026-12-30 14:53:32",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1180,
+        "estimated_output_tokens": 428
+    },
+    {
+        "date": "2026-12-30 14:53:37",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 2174,
+        "estimated_output_tokens": 1462
+    },
+    {
+        "date": "2026-12-30 14:53:38",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 870,
+        "estimated_output_tokens": 246
+    },
+    {
+        "date": "2026-12-30 14:59:54",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1214,
+        "estimated_output_tokens": 134
+    },
+    {
+        "date": "2026-12-30 15:00:00",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 2402,
+        "estimated_output_tokens": 1164
+    },
+    {
+        "date": "2026-12-30 15:00:01",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 948,
+        "estimated_output_tokens": 112
+    },
+    {
+        "date": "2026-12-30 15:07:11",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 158
+    },
+    {
+        "date": "2026-12-30 15:07:13",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 578,
+        "estimated_output_tokens": 190
+    },
+    {
+        "date": "2026-12-30 15:07:14",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 116
+    },
+    {
+        "date": "2026-12-30 15:07:18",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 712,
+        "estimated_output_tokens": 314
+    },
+    {
+        "date": "2026-12-30 15:07:20",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 758,
+        "estimated_output_tokens": 272
+    },
+    {
+        "date": "2026-12-30 15:07:21",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 758,
+        "estimated_output_tokens": 252
+    },
+    {
+        "date": "2026-12-30 15:07:24",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 676,
+        "estimated_output_tokens": 112
+    },
+    {
+        "date": "2026-12-30 15:07:26",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 580,
+        "estimated_output_tokens": 112
+    },
+    {
+        "date": "2026-12-30 15:07:28",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 664,
+        "estimated_output_tokens": 240
+    },
+    {
+        "date": "2026-12-30 15:07:30",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 278,
+        "estimated_output_tokens": 184
+    },
+    {
+        "date": "2026-12-30 15:07:32",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 160
+    },
+    {
+        "date": "2026-12-30 15:07:33",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 364,
+        "estimated_output_tokens": 152
+    },
+    {
+        "date": "2026-12-30 15:07:37",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 606,
+        "estimated_output_tokens": 374
+    },
+    {
+        "date": "2026-12-30 15:07:40",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 370,
+        "estimated_output_tokens": 398
+    },
+    {
+        "date": "2026-12-30 15:08:15",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 116
+    },
+    {
+        "date": "2026-12-30 15:08:16",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 578,
+        "estimated_output_tokens": 144
+    },
+    {
+        "date": "2026-12-30 15:08:18",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 148
+    },
+    {
+        "date": "2026-12-30 15:08:21",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 712,
+        "estimated_output_tokens": 318
+    },
+    {
+        "date": "2026-12-30 15:08:22",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 758,
+        "estimated_output_tokens": 168
+    },
+    {
+        "date": "2026-12-30 15:08:24",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 758,
+        "estimated_output_tokens": 162
+    },
+    {
+        "date": "2026-12-30 15:08:26",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 676,
+        "estimated_output_tokens": 78
+    },
+    {
+        "date": "2026-12-30 15:08:28",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 580,
+        "estimated_output_tokens": 128
+    },
+    {
+        "date": "2026-12-30 15:08:29",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 664,
+        "estimated_output_tokens": 168
+    },
+    {
+        "date": "2026-12-30 15:08:32",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 278,
+        "estimated_output_tokens": 122
+    },
+    {
+        "date": "2026-12-30 15:08:33",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 156
+    },
+    {
+        "date": "2026-12-30 15:08:35",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 364,
+        "estimated_output_tokens": 212
+    },
+    {
+        "date": "2026-12-30 15:08:39",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 606,
+        "estimated_output_tokens": 370
+    },
+    {
+        "date": "2026-12-30 15:08:41",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 370,
+        "estimated_output_tokens": 298
+    },
+    {
+        "date": "2026-12-30 15:08:43",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 474,
+        "estimated_output_tokens": 226
+    },
+    {
+        "date": "2026-12-30 15:08:47",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 432,
+        "estimated_output_tokens": 174
+    },
+    {
+        "date": "2026-12-30 15:08:48",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 416,
+        "estimated_output_tokens": 114
+    },
+    {
+        "date": "2026-12-30 15:08:49",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 372,
+        "estimated_output_tokens": 124
+    },
+    {
+        "date": "2026-12-30 15:08:54",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 700,
+        "estimated_output_tokens": 694
+    },
+    {
+        "date": "2026-12-30 15:08:56",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 734,
+        "estimated_output_tokens": 576
+    },
+    {
+        "date": "2026-12-30 15:09:00",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 776,
+        "estimated_output_tokens": 916
+    },
+    {
+        "date": "2026-12-30 15:09:03",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 344,
+        "estimated_output_tokens": 82
+    },
+    {
+        "date": "2026-12-30 15:09:04",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 648,
+        "estimated_output_tokens": 144
+    },
+    {
+        "date": "2026-12-30 15:09:06",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 522,
+        "estimated_output_tokens": 156
+    },
+    {
+        "date": "2026-12-30 15:09:43",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 154
+    },
+    {
+        "date": "2026-12-30 15:09:45",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 578,
+        "estimated_output_tokens": 154
+    },
+    {
+        "date": "2026-12-30 15:09:47",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 128
+    },
+    {
+        "date": "2026-12-30 15:09:51",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 712,
+        "estimated_output_tokens": 362
+    },
+    {
+        "date": "2026-12-30 15:09:52",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 758,
+        "estimated_output_tokens": 216
+    },
+    {
+        "date": "2026-12-30 15:09:54",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 758,
+        "estimated_output_tokens": 222
+    },
+    {
+        "date": "2026-12-30 15:09:56",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 676,
+        "estimated_output_tokens": 132
+    },
+    {
+        "date": "2026-12-30 15:09:58",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 580,
+        "estimated_output_tokens": 130
+    },
+    {
+        "date": "2026-12-30 15:10:00",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 664,
+        "estimated_output_tokens": 112
+    },
+    {
+        "date": "2026-12-30 15:10:02",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 278,
+        "estimated_output_tokens": 162
+    },
+    {
+        "date": "2026-12-30 15:10:04",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 520,
+        "estimated_output_tokens": 132
+    },
+    {
+        "date": "2026-12-30 15:10:06",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 364,
+        "estimated_output_tokens": 134
+    },
+    {
+        "date": "2026-12-30 15:10:09",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 606,
+        "estimated_output_tokens": 338
+    },
+    {
+        "date": "2026-12-30 15:10:11",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 370,
+        "estimated_output_tokens": 312
+    },
+    {
+        "date": "2026-12-30 15:10:15",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 474,
+        "estimated_output_tokens": 336
+    },
+    {
+        "date": "2026-12-30 15:10:17",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 432,
+        "estimated_output_tokens": 152
+    },
+    {
+        "date": "2026-12-30 15:10:19",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 416,
+        "estimated_output_tokens": 162
+    },
+    {
+        "date": "2026-12-30 15:10:20",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 372,
+        "estimated_output_tokens": 92
+    },
+    {
+        "date": "2026-12-30 15:10:26",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 700,
+        "estimated_output_tokens": 868
+    },
+    {
+        "date": "2026-12-30 15:10:29",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 734,
+        "estimated_output_tokens": 866
+    },
+    {
+        "date": "2026-12-30 15:10:33",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 776,
+        "estimated_output_tokens": 926
+    },
+    {
+        "date": "2026-12-30 15:10:37",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 344,
+        "estimated_output_tokens": 70
+    },
+    {
+        "date": "2026-12-30 15:10:39",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 648,
+        "estimated_output_tokens": 146
+    },
+    {
+        "date": "2026-12-30 15:10:40",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 522,
+        "estimated_output_tokens": 126
+    },
+    {
+        "date": "2026-12-30 15:10:42",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 418,
+        "estimated_output_tokens": 80
+    },
+    {
+        "date": "2026-12-30 15:10:44",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 526,
+        "estimated_output_tokens": 156
+    },
+    {
+        "date": "2026-12-30 15:10:45",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 524,
+        "estimated_output_tokens": 108
+    },
+    {
+        "date": "2026-12-30 15:11:36",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1172,
+        "estimated_output_tokens": 158
+    },
+    {
+        "date": "2026-12-30 15:11:38",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1616,
+        "estimated_output_tokens": 332
+    },
+    {
+        "date": "2026-12-30 15:11:39",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1500,
+        "estimated_output_tokens": 200
+    },
+    {
+        "date": "2026-12-30 15:11:40",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1510,
+        "estimated_output_tokens": 192
+    },
+    {
+        "date": "2026-12-30 15:11:41",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1342,
+        "estimated_output_tokens": 164
+    },
+    {
+        "date": "2026-12-30 15:11:42",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1284,
+        "estimated_output_tokens": 128
+    },
+    {
+        "date": "2026-12-30 15:11:43",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1304,
+        "estimated_output_tokens": 124
+    },
+    {
+        "date": "2026-12-30 15:11:45",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 984,
+        "estimated_output_tokens": 182
+    },
+    {
+        "date": "2026-12-30 15:11:46",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1202,
+        "estimated_output_tokens": 140
+    },
+    {
+        "date": "2026-12-30 15:11:47",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1042,
+        "estimated_output_tokens": 142
+    },
+    {
+        "date": "2026-12-30 15:11:48",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1496,
+        "estimated_output_tokens": 300
+    },
+    {
+        "date": "2026-12-30 15:11:49",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1216,
+        "estimated_output_tokens": 176
+    },
+    {
+        "date": "2026-12-30 15:11:52",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1396,
+        "estimated_output_tokens": 544
+    },
+    {
+        "date": "2026-12-30 15:11:53",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1156,
+        "estimated_output_tokens": 244
+    },
+    {
+        "date": "2026-12-30 15:11:55",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1144,
+        "estimated_output_tokens": 292
+    },
+    {
+        "date": "2026-12-30 15:11:57",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1014,
+        "estimated_output_tokens": 224
+    },
+    {
+        "date": "2026-12-30 15:12:00",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 2246,
+        "estimated_output_tokens": 586
+    },
+    {
+        "date": "2026-12-30 15:12:03",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 2296,
+        "estimated_output_tokens": 758
+    },
+    {
+        "date": "2026-12-30 15:12:07",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 2484,
+        "estimated_output_tokens": 996
+    },
+    {
+        "date": "2026-12-30 15:12:08",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 968,
+        "estimated_output_tokens": 138
+    },
+    {
+        "date": "2026-12-30 15:12:09",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1318,
+        "estimated_output_tokens": 122
+    },
+    {
+        "date": "2026-12-30 15:12:10",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1168,
+        "estimated_output_tokens": 128
+    },
+    {
+        "date": "2026-12-30 15:12:11",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1054,
+        "estimated_output_tokens": 128
+    },
+    {
+        "date": "2026-12-30 15:12:12",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1220,
+        "estimated_output_tokens": 132
+    },
+    {
+        "date": "2026-12-30 15:12:13",
+        "feature": "RAG Generation Judge",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 1170,
+        "estimated_output_tokens": 132
+    },
+    {
+        "date": "2026-12-30 23:28:17",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 872,
+        "estimated_output_tokens": 680
+    },
+    {
+        "date": "2026-12-30 23:28:22",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 872,
+        "estimated_output_tokens": 816
+    },
+    {
+        "date": "2026-12-30 23:28:30",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 872,
+        "estimated_output_tokens": 788
+    },
+    {
+        "date": "2026-12-31 22:33:42",
+        "feature": "FAISS RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 708,
+        "estimated_output_tokens": 544
+    },
+    {
+        "date": "2026-12-31 22:35:41",
+        "feature": "FAISS RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 734,
+        "estimated_output_tokens": 572
+    },
+    {
+        "date": "2026-12-31 22:42:54",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 410,
+        "estimated_output_tokens": 130
+    },
+    {
+        "date": "2026-12-31 22:42:55",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 820,
+        "estimated_output_tokens": 112
+    },
+    {
+        "date": "2026-12-31 22:42:57",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 862,
+        "estimated_output_tokens": 92
+    },
+    {
+        "date": "2026-12-31 22:42:59",
+        "feature": "faiss RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 380,
+        "estimated_output_tokens": 102
+    },
+    {
+        "date": "2026-12-31 22:43:00",
+        "feature": "bm25 RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 642,
+        "estimated_output_tokens": 88
+    },
+    {
+        "date": "2026-12-31 22:43:02",
+        "feature": "hybrid RAG Notes Search",
+        "model_id": "amazon.nova-lite-v1:0",
+        "estimated_input_tokens": 398,
+        "estimated_output_tokens": 144
     }
 ]

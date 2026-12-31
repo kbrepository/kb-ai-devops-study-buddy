@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eks_001",
+    "question": "How can a CI pipeline authenticate to ECR and publish its container image?",
+    "anchor": "aws ecr get-login-password --region"
+  },
+  {
+    "id": "eks_002",
+    "question": "How do I configure kubectl to connect to a specific EKS cluster?",
+    "anchor": "aws eks update-kubeconfig --region"
+  },
+  {
+    "id": "eks_003",
+    "question": "How do I verify a new Deployment reached ready state on EKS, and check its logs?",
+    "anchor": "kubectl -n study-demo rollout status deployment/study-demo"
+  },
+  {
+    "id": "eks_004",
+    "question": "What Kubernetes objects should I create to run an ECR image with an internal Service?",
+    "anchor": "kind: Service metadata: name: study-demo"
+  }
+]

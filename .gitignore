@@ -11,3 +11,7 @@ data/faiss_hnsw_metadata.json
 # Local generation evaluation traces (keep the compact versioned benchmark)
 /generation-baseline*.json
 /generation-comparison*.json
+
+# Immutable local candidate artifacts and v0.9 reports
+/data/corpora/
+/v09-*.json

@@ -6,6 +6,7 @@ import os
 import time
 from pathlib import Path
 
+from agent import corpus
 from agent.bedrock_client import generate_notes_answer
 from agent.bm25_search import BM25Index
 from agent.faiss_search import faiss_search
@@ -36,7 +37,7 @@ def evaluate_generation(
     ids=None,
 ):
     dataset = json.loads(
-        DATASET_PATH.read_text(encoding="utf-8")
+        corpus.resolve_dataset(DATASET_PATH.name).read_text(encoding="utf-8")
     )
 
     if ids:
@@ -55,6 +56,12 @@ def evaluate_generation(
         ]
 
     metadata = load_faiss_metadata()
+
+    indexed = {(row["source"], row["chunk_id"]) for row in metadata}
+    for item in dataset:
+        for evidence in item["expected_evidence"]:
+            if (evidence["source"], evidence["chunk_id"]) not in indexed:
+                raise ValueError(f"Missing generation evidence for {item['id']}.")
 
     methods = (
         METHODS
@@ -81,6 +88,7 @@ def evaluate_generation(
     )
 
     report = {
+        **corpus.corpus_info(),
         "generation_model": os.getenv(
             "BEDROCK_MODEL_ID",
             "amazon.nova-lite-v1:0",
